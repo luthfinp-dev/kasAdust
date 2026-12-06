@@ -9475,9 +9475,9 @@ html[data-aksen="off"] .kbp{--kbme:#e3e6ea}html[data-aksen="off"][data-theme="da
 .kbq button{flex:none;white-space:nowrap;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--raise,var(--surface));color:var(--text);font:inherit;font-size:.82rem;cursor:pointer}
 .kbf{display:flex;gap:8px;align-items:center;padding:8px 12px 4px}
 .kbf input{flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--raise,var(--surface));color:var(--text);font:inherit;font-size:16px;outline:none}
-.kbf button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--text);color:var(--surface);display:grid;place-items:center;padding:0;cursor:pointer;transition:opacity .2s}
-.kbf button:disabled{opacity:.35;cursor:default}
-.kbf svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kbf button:not(.xclear){flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--text);color:var(--surface);display:grid;place-items:center;padding:0;cursor:pointer;transition:opacity .2s}
+.kbf button:not(.xclear):disabled{opacity:.35;cursor:default}
+.kbf button:not(.xclear) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .kbn{text-align:center;color:var(--muted);font-size:.68rem;padding:2px 12px 8px}
 @media (prefers-reduced-motion:reduce){.kbty i{animation:none}}
 </style>
