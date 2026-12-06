@@ -9410,7 +9410,8 @@ html[data-theme="dark"][data-ikon="kalem"] .tg-fg [fill="#fff"]{fill:#e9ecef}
 html:is([data-aksen="nom"],[data-aksen="on"])[data-skin]:root #app :is(tr.txr.tn-in td.amt,tr.txr.tn-out td.amt,#flowSum .fl.in b,#flowSum .fl.out b){color:var(--tn)!important}
 html:is([data-aksen="nom"],[data-aksen="on"])[data-skin]:root #app :is(#mTotal,#spPct){color:#dc2626!important}
 html:is([data-aksen="nom"],[data-aksen="on"])[data-theme="dark"][data-skin]:root #app :is(#mTotal,#spPct){color:#fb7185!important}
-html:root #app #flowSum.flow{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:root #app #flowSum.flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:root #app #flowSum .fl.out{grid-column:1/-1;order:-1}
 html:root #app #flowSum .fl{padding:10px 10px!important}
 html:root #app #flowSum .fl b{font-size:clamp(.78rem,3.7vw,1rem)}
 #akChips button{transition:box-shadow .2s,background .2s}
