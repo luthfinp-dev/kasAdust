@@ -7541,6 +7541,8 @@ html:not([data-navpos="side"]) .nav.nav-min{transform:translateY(-4px) scale(.9)
 .bswp .bdn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bswp .bdn i{font-style:normal;opacity:.7}
 @media (prefers-reduced-motion:reduce){.bswp.bswp,.bswp .bdn,.bswp .brl{transition:none}}
+/* performa: di skin bawaan ("clean") latar kartu sudah solid, jadi blur kacanya tidak terlihat tapi berat di GPU saat scroll. isolation menjaga urutan lapisan sama persis. */
+html[data-skin="clean"] :is(.card,.stat,#aList .cat,#gList .cat){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
 .sxc[hidden]{display:none}
 .qx-it{margin-top:10px;border:1px solid var(--glass-b,var(--line));border-radius:16px;background:var(--glass-2);overflow:hidden}
 .qx-it summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 14px;-webkit-tap-highlight-color:transparent}
