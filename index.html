@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#e2ece3">
+<meta name="theme-color" content="#eceef1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -30,48 +30,47 @@ if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(f
 <script>try{var t=localStorage.getItem("tema-v1");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);else document.documentElement.setAttribute("data-theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}window.__dip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__dip=e});window.addEventListener("appinstalled",function(){try{localStorage.setItem("pwa-installed-v1","1")}catch(e){}});</script>
 <style>
 :root{
-  --text:#1f2a22;
-  --muted:#4f5e52;
-  --sage:#7c9a82;
-  --sage-d:#47674f;
-  --danger:#b4553f;
-  --glass:rgba(255,255,255,.65);
-  --glass-2:rgba(240,247,241,.6);
-  --glass-s:rgba(255,255,255,.92);
-  --glass-b:rgba(255,255,255,.8);
-  --sh:0 10px 32px rgba(88,122,96,.18);
-  --in:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -10px 24px rgba(124,154,130,.16);
-  --chip:rgba(255,255,255,.6);
-  --track:rgba(88,122,96,.16);
-  --page:linear-gradient(160deg,#fff 0%,#f1f6f1 45%,#e2ece3 100%);
-  --b1:#b7d2bb;
-  --b2:#93b79b;
-  --b3:#cdebdd;
-  --fab:#587a60;
+  --text:#1c1c1e;
+  --muted:#86868b;
+  --sage:#6e6e73;
+  --sage-d:#1c1c1e;
+  --danger:#ff3b30;
+  --glass:#eceef1;
+  --glass-2:rgba(255,255,255,.5);
+  --glass-s:#f3f4f6;
+  --glass-b:rgba(255,255,255,.75);
+  --sh:5px 5px 12px rgba(163,171,184,.45),-5px -5px 12px rgba(255,255,255,.9);
+  --in:inset 2px 2px 4px rgba(163,171,184,.28),inset -2px -2px 4px rgba(255,255,255,.9);
+  --chip:rgba(60,60,67,.06);
+  --track:rgba(60,60,67,.12);
+  --page:#eceef1;
+  --b1:transparent;
+  --b2:transparent;
+  --b3:transparent;
+  --fab:#1c1c1e;
   --fabt:#fff;
   --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ld:.55s;
 }
 :root[data-theme=dark]{
   color-scheme:dark;
-  --text:#e8efe9;
-  --muted:#a9b9ad;
-  --sage-d:#a5c2ab;
-  --danger:#e08a73;
-  --glass:rgba(30,44,35,.62);
-  --glass-2:rgba(255,255,255,.06);
-  --glass-s:rgba(22,33,26,.94);
-  --glass-b:rgba(255,255,255,.13);
-  --sh:0 12px 36px rgba(0,0,0,.4);
-  --in:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 24px rgba(0,0,0,.28);
-  --chip:rgba(255,255,255,.09);
-  --track:rgba(255,255,255,.12);
-  --page:linear-gradient(160deg,#0d1410 0%,#111b15 55%,#15231a 100%);
-  --b1:#2c5538;
-  --b2:#3b6c4a;
-  --b3:#224538;
-  --fab:#d4ecd9;
-  --fabt:#173323;
+  --text:#f5f5f7;
+  --muted:#8e8e93;
+  --sage:#aeaeb2;
+  --sage-d:#e5e5ea;
+  --danger:#ff453a;
+  --glass:#1c1c1e;
+  --glass-2:rgba(255,255,255,.05);
+  --glass-s:#141416;
+  --glass-b:rgba(255,255,255,.08);
+  --sh:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+  --in:inset 0 2px 4px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.06);
+  --chip:rgba(255,255,255,.07);
+  --track:rgba(255,255,255,.14);
+  --page:#000;
+  --fab:#f5f5f7;
+  --fabt:#111113;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -96,7 +95,7 @@ body::before{
   background:radial-gradient(42vmax 42vmax at 10% 6%,var(--b1),transparent 70%),
              radial-gradient(36vmax 36vmax at 92% 28%,var(--b2),transparent 70%),
              radial-gradient(40vmax 40vmax at 28% 96%,var(--b3),transparent 70%);
-  animation:ambientGlow 22s ease-in-out infinite alternate;
+  display:none;
 }
 
 @keyframes ambientGlow{
@@ -136,7 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   width:calc(100% - 32px);
   max-width:1120px;
   margin:14px auto 0;
-  animation:navSlideDown 0.9s var(--ease-out-expo) backwards;
+  animation:navSlideDown 0.9s var(--ease-out-expo) var(--ld) backwards;
 }
 @keyframes navSlideDown{
   from{
@@ -173,11 +172,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-item{
   animation:heroFadeUp 1s var(--ease-out-expo) backwards;
 }
-.hero-item:nth-child(1){animation-delay:.15s}
-.hero-item:nth-child(2){animation-delay:.28s}
-.hero-item:nth-child(3){animation-delay:.42s}
-.hero-item:nth-child(4){animation-delay:.56s}
-.hero-item:nth-child(5){animation-delay:.68s}
+.hero-item:nth-child(1){animation-delay:calc(var(--ld) + .15s)}
+.hero-item:nth-child(2){animation-delay:calc(var(--ld) + .28s)}
+.hero-item:nth-child(3){animation-delay:calc(var(--ld) + .42s)}
+.hero-item:nth-child(4){animation-delay:calc(var(--ld) + .56s)}
+.hero-item:nth-child(5){animation-delay:calc(var(--ld) + .68s)}
 
 @keyframes heroFadeUp{
   0%{
@@ -194,7 +193,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 .lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--glass-b);background:var(--fab);color:var(--fabt);font-weight:800;box-shadow:var(--sh);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(88,122,96,.28)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.16)}
 .btn:active{transform:translateY(-1px)}
 .btn.line{background:var(--glass);color:var(--text);box-shadow:var(--sh),var(--in)}
 .btn.line:hover{background:var(--glass-s)}
@@ -206,7 +205,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
   position:relative;
   isolation:isolate;
   animation:phoneEntrance 1.2s var(--ease-out-expo) backwards;
-  animation-delay:.35s;
+  animation-delay:calc(var(--ld) + .35s);
 }
 @keyframes phoneEntrance{
   0%{
@@ -252,7 +251,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 .pic button{width:30px;height:30px;border-radius:50%;padding:0;border:1px solid var(--glass-b);background:var(--chip);display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .pic button:hover{transform:scale(1.08)}
 .pic svg{width:15px;height:15px}
-.pic .av{background:var(--sage);color:#10170f;font-weight:800;font-size:.8rem}
+.pic .av{background:var(--fab);color:var(--fabt);font-weight:800;font-size:.8rem}
 .vw{flex:1;overflow-y:auto;padding:12px 14px 80px}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
@@ -366,7 +365,7 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font
 .cr:hover{
   transform:translateX(5px);
   border-color:var(--sage);
-  box-shadow:0 12px 32px rgba(88,122,96,.18);
+  box-shadow:0 12px 32px rgba(0,0,0,.10);
 }
 .cr .now{font-weight:700;font-size:1.05rem}
 .cr .was{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--danger)}
@@ -379,7 +378,7 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font
 }
 .steps li:hover{
   transform:translateY(-6px);
-  box-shadow:0 16px 36px rgba(88,122,96,.2);
+  box-shadow:0 16px 36px rgba(0,0,0,.11);
 }
 .steps li::before{content:counter(s);display:block;font-weight:800;font-size:2.4rem;line-height:1;color:var(--sage-d);margin-bottom:10px}
 .steps h3{margin:0 0 8px;font-size:1.2rem}
@@ -396,7 +395,7 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font
 }
 .dc:hover{
   transform:translateY(-6px);
-  box-shadow:0 18px 42px rgba(88,122,96,.22);
+  box-shadow:0 18px 42px rgba(0,0,0,.12);
   border-color:var(--sage);
 }
 .dc .hd{display:flex;gap:14px;align-items:center}
@@ -508,7 +507,7 @@ footer b{color:var(--text);font-size:1.1rem}
 }
 .floating-cta-btn:hover{
   transform:translateY(-2px);
-  box-shadow:0 10px 24px rgba(88,122,96,.32);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
 }
 .floating-cta-btn:active{
   transform:translateY(0);
@@ -658,10 +657,18 @@ footer b{color:var(--text);font-size:1.1rem}
 }
 @media (max-width:360px){.seg button{padding:4px 8px}.tsw{width:56px}:root[data-theme=dark] .tsw i{transform:translateX(24px)}}
 
+
+/* Animasi masuk halaman */
+.splash{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:var(--page);pointer-events:none;animation:splashOut .8s var(--ease-out-expo) .55s forwards}
+.splash b{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;letter-spacing:-.03em;color:var(--text);animation:splashLogo .9s var(--ease-out-expo) backwards}
+@keyframes splashLogo{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash{display:none}:root{--ld:0s}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "kasAdust", "alternateName": "kasadust", "url": "https://www.kasadust.my.id/", "applicationCategory": "FinanceApplication", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": ["id", "en"], "description": "kasAdust membantu kamu mencatat transaksi cash dan digital, memantau saldo, mencatat utang dan piutang, serta merencanakan tujuan keuangan.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}}</script>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><b>kasAdust</b></div>
 <header class="nb"><div class="g in"><a aria-label="kasAdust" class="logo" href="#top"><svg aria-hidden="true" fill="currentColor" viewbox="159 108 1646 1646">
 <path d="M204 976L981 1753 1759 976 1047 990 1048 997 1346 1103 982 1753 617 1103 915 997 916 990ZM205 884L916 870 916 864 617 758 981 108 1346 758 1047 864 1047 870 1759 884 982 108Z"></path>
 </svg>kasAdust</a><nav aria-label="Menu" class="mn"><a href="#top" data-s="top" data-i="nH">Beranda</a><a href="#beda" data-s="beda" data-i="mF">Fitur</a><a href="#bedanya" data-s="bedanya" data-i="nK">Kelebihan</a><a href="#cara" data-s="cara" data-i="nC">Cara Mulai</a><a href="#testimoni" data-s="testimoni" data-i="nTs">Testimoni</a><a href="#pasang" data-s="pasang" data-i="mD">Download</a><a href="#faq" data-s="faq" data-i="nF">FAQ</a></nav><div class="ctl"><a class="dk" data-sup href="https://saweria.co/adusts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-i="mS">Dukung</span></a><button aria-label="Tema" class="g tsw" id="tsw" role="switch" type="button">
@@ -818,7 +825,7 @@ footer b{color:var(--text);font-size:1.1rem}
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage);color:#10170f;font-weight:800;font-size:.9rem;">RP</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">RP</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Rian Pratama</h3>
 <small style="color:var(--muted);font-size:.8rem;" data-i="r1r">Freelancer &amp; Desainer Grafis</small>
@@ -836,7 +843,7 @@ footer b{color:var(--text);font-size:1.1rem}
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage);color:#10170f;font-weight:800;font-size:.9rem;">NS</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">NS</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Nabila S.</h3>
 <small style="color:var(--muted);font-size:.8rem;">First-Jobber</small>
@@ -854,7 +861,7 @@ footer b{color:var(--text);font-size:1.1rem}
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sage);color:#10170f;font-weight:800;font-size:.9rem;">DS</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">DS</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Dimas &amp; Sarah</h3>
 <small style="color:var(--muted);font-size:.8rem;" data-i="r3r">Menabung Pernikahan</small>
@@ -979,7 +986,7 @@ $("ov").addEventListener("click",function(e){if(e.target===$("ov"))pop(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){pop(false);sheet(false)}});
 /* tema */
 function curDark(){return document.documentElement.getAttribute("data-theme")==="dark"}
-function setTheme(d){document.documentElement.setAttribute("data-theme",d?"dark":"light");$("tsw").setAttribute("aria-checked",String(d));try{localStorage.setItem("tema-v1",d?"dark":"light")}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#111b15":"#e2ece3"}
+function setTheme(d){document.documentElement.setAttribute("data-theme",d?"dark":"light");$("tsw").setAttribute("aria-checked",String(d));try{localStorage.setItem("tema-v1",d?"dark":"light")}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#000000":"#eceef1"}
 $("tsw").addEventListener("click",function(){setTheme(!curDark())});$("tsw").setAttribute("aria-checked",String(curDark()));
 /* bahasa */
 function paintCount(){$("cnt2").textContent=fmt(count==null?0:count)}
