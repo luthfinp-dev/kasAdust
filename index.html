@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#eceef1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){try{
 var APP="/app.html",h=location.hash||"",q=location.search||"";
 if(/(^|[?&])landing(=|&|$)/.test(q))return;
@@ -52,7 +52,7 @@ if(sa){try{localStorage.setItem("pwa-installed-v1","1")}catch(e){}location.repla
   --b3:transparent;
   --fab:#1c1c1e;
   --fabt:#fff;
-  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ld:.55s;
 }
@@ -151,7 +151,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
 }
 .nb .in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 22px;border-radius:99px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
 .logo svg{width:26px;height:26px;color:var(--sage-d)}
 .mn{display:flex;gap:4px}
 .mn a{padding:8px 16px;border-radius:99px;font-weight:600;font-size:.92rem;color:var(--muted);transition:background .2s,color .2s}
@@ -192,10 +192,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
 }
 
-h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.1;letter-spacing:-.022em;font-weight:700;margin:0 0 20px;text-wrap:balance}
 .lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--glass-b);background:var(--fab);color:var(--fabt);font-weight:800;box-shadow:var(--sh);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--glass-b);background:var(--fab);color:var(--fabt);font-weight:700;box-shadow:var(--sh);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease}
 .btn:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.16)}
 .btn:active{transform:translateY(-1px)}
 .btn.line{background:var(--glass);color:var(--text);box-shadow:var(--sh),var(--in)}
@@ -249,12 +249,12 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 
 .ptop{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 8px;border-bottom:1px solid var(--glass-b)}
 .ptop small{display:block;color:var(--muted);font-size:.7rem;line-height:1.3}
-.mo{font-size:1.05rem;letter-spacing:-.02em;line-height:1.3;font-weight:800}
+.mo{font-size:1.05rem;letter-spacing:-.02em;line-height:1.3;font-weight:700}
 .pic{display:flex;gap:7px;align-items:center}
 .pic button{width:30px;height:30px;border-radius:50%;padding:0;border:1px solid var(--glass-b);background:var(--chip);display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .pic button:hover{transform:scale(1.08)}
 .pic svg{width:15px;height:15px}
-.pic .av{background:var(--fab);color:var(--fabt);font-weight:800;font-size:.8rem}
+.pic .av{background:var(--fab);color:var(--fabt);font-weight:700;font-size:.8rem}
 .vw{flex:1;overflow-y:auto;padding:12px 14px 80px}
 .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
@@ -293,7 +293,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 }
 
 .card small{color:var(--muted);font-size:.72rem;display:block}
-.big{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.big{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
 .tr{height:6px;border-radius:9px;background:var(--track);overflow:hidden;margin:4px 0}
 .tr i{
   display:block;
@@ -339,7 +339,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 .wb i.t{background:var(--fab)}
 .wd{display:flex;gap:7px;font-size:.62rem;color:var(--muted)}
 .wd span{flex:1;text-align:center}
-.wd .t{color:var(--text);font-weight:800}
+.wd .t{color:var(--text);font-weight:700}
 .nav{position:absolute;left:10px;right:10px;bottom:10px;height:58px;display:grid;grid-template-columns:1fr 1fr 60px 1fr 1fr;align-items:center;border-radius:99px;padding:0 6px}
 .nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.6rem;font-weight:700;color:var(--muted);padding:4px 0;transition:transform .15s}
 .nav button:hover{transform:translateY(-1px)}
@@ -351,7 +351,7 @@ h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;letter-spacing:-.035em;
 
 /* Sections */
 section{padding:70px 0}
-h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0 0 14px;text-wrap:balance}
 .intro{color:var(--muted);max-width:36em;margin:0 0 34px;font-size:1.05rem}
 
 /* Interactive Card Effects & Scroll Reveal */
@@ -383,7 +383,7 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font
   transform:translateY(-6px);
   box-shadow:0 16px 36px rgba(0,0,0,.11);
 }
-.steps li::before{content:counter(s);display:block;font-weight:800;font-size:2.4rem;line-height:1;color:var(--sage-d);margin-bottom:10px}
+.steps li::before{content:counter(s);display:block;font-weight:700;font-size:2.4rem;line-height:1;color:var(--sage-d);margin-bottom:10px}
 .steps h3{margin:0 0 8px;font-size:1.2rem}
 .steps p{margin:0;color:var(--muted);font-size:.95rem}
 
@@ -502,7 +502,7 @@ footer b{color:var(--text);font-size:1.1rem}
   border-radius:99px;
   background:var(--fab);
   color:var(--fabt);
-  font-weight:800;
+  font-weight:700;
   font-size:.88rem;
   border:1px solid var(--glass-b);
   box-shadow:var(--sh);
@@ -609,7 +609,7 @@ footer b{color:var(--text);font-size:1.1rem}
 .tot span{color:var(--muted)}
 .nb .ctl{gap:8px}.hb{display:none;width:40px;height:40px;padding:0;border-radius:50%;align-items:center;justify-content:center}.hb svg{width:18px;height:18px}
 .dd{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:10px;border-radius:24px;background:var(--glass-s);flex-direction:column;gap:4px}.dd.on{display:flex}.dd a{padding:12px 16px;border-radius:14px}.dd .dk{justify-content:center;margin-top:4px;color:var(--text)}
-.bdg{display:none;align-self:flex-start;margin-bottom:-4px;padding:2px 10px;border-radius:99px;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--sage-d);border:1px solid var(--sage);background:var(--chip)}
+.bdg{display:none;align-self:flex-start;margin-bottom:-4px;padding:2px 10px;border-radius:99px;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sage-d);border:1px solid var(--sage);background:var(--chip)}
 .dc.me{outline:2px solid var(--sage);outline-offset:3px}.dc.me .bdg{display:inline-block}.dc.hl{outline:3px solid var(--sage);outline-offset:4px}
 .tabs{margin-top:16px;padding:6px 24px 24px}.tl{display:flex;border-bottom:1px solid var(--glass-b)}
 .tl button{flex:1;border:0;background:none;padding:14px 8px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}.tl button[aria-selected=true]{color:var(--text);border-color:var(--sage-d)}
@@ -663,10 +663,33 @@ footer b{color:var(--text);font-size:1.1rem}
 
 /* Animasi masuk halaman */
 .splash{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:var(--page);pointer-events:none;animation:splashOut .8s var(--ease-out-expo) .55s forwards}
-.splash b{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;letter-spacing:-.03em;color:var(--text);animation:splashLogo .9s var(--ease-out-expo) backwards}
+.splash b{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:700;letter-spacing:-.03em;color:var(--text);animation:splashLogo .9s var(--ease-out-expo) backwards}
 @keyframes splashLogo{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash{display:none}:root{--ld:0s}}
+
+/* Ikon & tampilan ringkas */
+.ib{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--chip);box-shadow:var(--in);color:var(--sage-d);font-style:normal}
+.ib svg{width:20px;height:20px;display:block}
+.ib.sm{width:32px;height:32px;border-radius:10px}.ib.sm svg{width:17px;height:17px}
+.ib.lg{width:48px;height:48px;border-radius:15px;margin-bottom:14px}.ib.lg svg{width:24px;height:24px}
+.ico{display:flex;align-items:center;gap:12px;min-width:0}
+.btn svg{width:18px;height:18px;margin-right:8px;flex:none;display:block}
+.floating-cta-btn svg,.floating-cta-sub svg{width:16px;height:16px;margin-right:6px;flex:none;vertical-align:-3px}
+.mini svg.mi{width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fine{display:flex;align-items:center;gap:8px}.fine svg{width:16px;height:16px;flex:none}
+.cr{padding:14px 20px;gap:10px 28px}
+.cr .was.ico{text-decoration:none}
+.cr .was.ico .tx{text-decoration:line-through;text-decoration-color:var(--danger)}
+.cr .now.ico .ck{color:var(--sage-d);background:var(--chip);box-shadow:var(--in)}
+.steps li{padding:20px;position:relative}
+.steps li::before{position:absolute;top:16px;right:20px;margin:0;font-size:1.6rem;opacity:.22}
+.steps li .ib{margin-bottom:14px}
+.qt{display:flex;align-items:center;gap:12px;min-width:0}
+.tg{display:inline-flex;align-items:center}
+.intro{margin-bottom:26px}
+.stt{display:flex;align-items:center;gap:12px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "kasAdust", "alternateName": ["kas Adust", "kasadust"], "url": "https://www.kasadust.my.id/", "applicationCategory": "FinanceApplication", "operatingSystem": "Android, iOS, Windows, macOS", "inLanguage": ["id", "en"], "description": "kasAdust membantu kamu mencatat transaksi cash dan digital, memantau saldo, mencatat utang dan piutang, serta merencanakan tujuan keuangan.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}}</script>
 </head>
@@ -682,19 +705,19 @@ footer b{color:var(--text);font-size:1.1rem}
 <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
 </svg>
 <i></i>
-</button><div class="g seg" role="group" aria-label="Bahasa"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" class="g hb" id="hb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="g dd" id="dd2"><a href="#top" data-i="nH">Beranda</a><a href="#beda" data-i="mF">Fitur</a><a href="#bedanya" data-i="nK">Kelebihan</a><a href="#cara" data-i="nC">Cara Mulai</a><a href="#testimoni" data-i="nTs">Testimoni</a><a href="#pasang" data-i="mD">Download</a><a href="#faq" data-i="nF">FAQ</a><a class="dk" data-sup href="https://saweria.co/adusts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-i="mS">Dukung</span></a></div></div></header>
+</button><div class="g seg" role="group" aria-label="Bahasa"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" class="g hb" id="hb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="g dd" id="dd2"><a href="#top"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="nH">Beranda</span></a><a href="#beda"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span data-i="mF">Fitur</span></a><a href="#bedanya"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-i="nK">Kelebihan</span></a><a href="#cara"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-i="nC">Cara Mulai</span></a><a href="#testimoni"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-i="nTs">Testimoni</span></a><a href="#pasang"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span data-i="mD">Download</span></a><a href="#faq"><svg style="width:16px;height:16px;margin-right:8px;vertical-align:-3px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg><span data-i="nF">FAQ</span></a><a class="dk" data-sup href="https://saweria.co/adusts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-i="mS">Dukung</span></a></div></div></header>
 <div class="wrap">
 <div class="hg" id="top">
 <div>
-<div class="hero-item" style="margin-bottom:16px"><span class="mini" data-i="eyb">KEUANGAN PRIBADI, LEBIH TERARAH</span></div>
+<div class="hero-item" style="margin-bottom:16px"><span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span data-i="eyb">KEUANGAN PRIBADI, LEBIH TERARAH</span></span></div>
 <h1 class="hero-item" data-i="ftr">Biar uangmu nggak cuma tercatat, tapi juga terarah.</h1>
-<p class="lead hero-item" data-i="lead">Pengeluaran, saldo, utang, sampai target masa depan. Catat semuanya di kasAdust, tanpa harus sibuk menghitung dan mengingat sendiri.</p>
+<p class="lead hero-item" data-i="lead">Pengeluaran, saldo, utang, sampai target. Semua tercatat di kasAdust.</p>
 <div class="cta hero-item">
-<a class="btn" href="#pasang" data-i="bI">Mulai Kelola Uang</a>
-<a class="btn line" href="#beda" data-i="cta2">Kenali kasAdust</a>
-<a class="btn line" data-sup href="https://saweria.co/adusts" target="_blank" rel="noopener" data-i="cta3">Dukung kasAdust</a>
+<a class="btn" href="#pasang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg><span data-i="bI">Mulai Kelola Uang</span></a>
+<a class="btn line" href="#beda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span data-i="cta2">Kenali kasAdust</span></a>
+<a class="btn line" data-sup href="https://saweria.co/adusts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-i="cta3">Dukung kasAdust</span></a>
 </div>
-<p class="fine hero-item" data-i="fine">Catat keuanganmu dari browser. Bisa digunakan di HP maupun PC.</p>
+<p class="fine hero-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-i="fine">Dari browser, di HP maupun PC.</span></p>
 </div>
 <div class="dw"><div class="g ph" id="ph"><div class="ptop"><div><small>kasAdust</small><b class="mo" id="dm"></b><small id="dday"></small></div><div class="pic"><button data-pop aria-label="Kalkulator"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg></button><button data-pop class="av" aria-label="Profil">A</button></div></div><div class="vw"><div class="gr"><button type="button" class="card" data-pop><small data-i="dW">Dompetku</small><div class="big" id="sisa"></div><small id="gj"></small><div class="tr"><i id="pcs"></i></div><small id="pct"></small><span class="mini" style="margin-top:auto" data-i="dG">Atur gaji</span></button><button type="button" class="card" data-pop><small data-i="dS">Pengeluaran bulan ini</small><div class="big" id="spent" style="color:var(--danger)"></div><small id="ntx"></small><div class="bars" id="bars"></div></button><button type="button" class="card" data-pop><small data-i="dA">Total aset</small><div class="big">Rp 12.450.000</div><small data-i="dA2">3 rekening &amp; aset</small><span class="mini" style="margin-top:auto" data-i="dK">Kelola aset</span></button><button type="button" class="card" data-pop><small data-i="dT">Tujuan Tabungan</small><div class="big">Rp 7.500.000</div><small data-i="dT2">Dana darurat: Rp 3.000.000</small><div class="tr"><i style="width:40%"></i></div><span class="mini" style="margin-top:auto" data-i="dL">Kelola tujuan</span></button><button type="button" class="card wk" data-pop><div class="wh"><b data-i="wT">7 hari terakhir</b><span class="mini" data-i="wL">Batas Rp 12.500/hari</span></div><div class="wb"><i style="height:35%"></i><i style="height:60%"></i><i style="height:20%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:40%" class="t"></i></div><div class="wd" id="wdays"></div></button></div></div><nav aria-label="Demo Bar" class="g nav">
 <button class="on">
@@ -741,84 +764,84 @@ footer b{color:var(--text);font-size:1.1rem}
 <main>
 <section id="tentang">
 <div class="wrap reveal-item">
-<h2 data-i="abH">Uangmu banyak urusannya. Atur semuanya lebih mudah.</h2>
-<p class="intro" data-i="abP">Dengan kasAdust, pencatatan keuangan sehari-hari jadi lebih rapi. Dari transaksi kecil sampai rencana besar, semuanya lebih mudah dipantau dalam satu tempat.</p>
-<span class="mini" data-i="abS2">CATAT HARI INI • PAHAMI KEADAANMU • RENCANAKAN MASA DEPANMU</span>
+<i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></i><h2 data-i="abH">Uangmu banyak urusannya. Atur lebih mudah.</h2>
+<p class="intro" data-i="abP">Dari transaksi kecil sampai rencana besar, semua terpantau di satu tempat.</p>
+<div class="chips"><span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-i="abA">Catat hari ini</span></span><span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i="abB">Pahami keadaanmu</span></span><span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span data-i="abC">Rencanakan masa depan</span></span></div>
 </div>
 </section>
 <section id="beda">
 <div class="wrap">
 <div class="reveal-item">
-<h2 data-i="ftH">Semua urusan uang, lebih tertata.</h2>
-<p class="intro" data-i="bdI">Dirancang agar kamu tidak lagi bingung dengan catatan yang tercecer atau hitungan manual yang bikin lelah.</p>
+<i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i><h2 data-i="ftH">Semua urusan uang, lebih tertata.</h2>
+<p class="intro" data-i="bdI">Tak ada lagi catatan tercecer atau hitungan manual.</p>
 </div>
-<div class="g cr reveal-item"><span class="now" data-i="f1t">Catat Tanpa Ribet</span><span data-i="f1d">Cash maupun transaksi digital, catat semuanya dengan mudah. Nggak perlu lagi mengandalkan ingatan.</span></div>
-<div class="g cr reveal-item"><span class="now" data-i="f2t">Pahami Kondisi Keuangan</span><span data-i="f2d">Lihat pemasukan, pengeluaran, dan saldo dengan lebih jelas. Nggak perlu menghitung ulang setiap kali ingin tahu keadaan uangmu.</span></div>
-<div class="g cr reveal-item"><span class="now" data-i="f3t">Rekening dan Uang Tunai</span><span data-i="f3d">Pantau uang yang tersebar di berbagai rekening dan dompet. Semua catatan keuangan lebih mudah ditemukan.</span></div>
-<div class="g cr reveal-item"><span class="now" data-i="f4t">Transfer Bukan Pengeluaran</span><span data-i="f4d">Pindah uang antar rekening tetap tercatat sebagai transfer, bukan pengeluaran. Catatan keuanganmu tetap akurat.</span></div>
-<div class="g cr reveal-item"><span class="now" data-i="f5t">Utang dan Piutang</span><span data-i="f5d">Catat siapa yang kamu utangi dan siapa yang berutang kepadamu. Pantau jumlah, sisa pembayaran, dan progres pelunasan dengan mudah.</span></div>
-<div class="g cr reveal-item"><span class="now" data-i="f6t">Tujuan Masa Depan</span><span data-i="f6d">Liburan, menikah, dana darurat, atau keinginan lainnya. Buat target, kumpulkan dana, dan lihat seberapa dekat kamu dengan tujuanmu.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><span data-i="f1t">Catat Tanpa Ribet</span></span><span data-i="f1d">Cash atau digital, semua tercatat. Tanpa mengandalkan ingatan.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg></i><span data-i="f2t">Pahami Kondisi Keuangan</span></span><span data-i="f2d">Pemasukan, pengeluaran, dan saldo terlihat jelas.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12v3M16 14h.01"/></svg></i><span data-i="f3t">Rekening dan Uang Tunai</span></span><span data-i="f3d">Pantau uang di semua rekening dan dompet.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/></svg></i><span data-i="f4t">Transfer Bukan Pengeluaran</span></span><span data-i="f4d">Pindah antar rekening dicatat sebagai transfer, bukan pengeluaran.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg></i><span data-i="f5t">Utang dan Piutang</span></span><span data-i="f5d">Catat utang dan piutang, lengkap dengan sisa dan progres lunas.</span></div>
+<div class="g cr reveal-item"><span class="now ico"><i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i><span data-i="f6t">Tujuan Masa Depan</span></span><span data-i="f6d">Liburan, nikah, atau dana darurat. Buat target dan pantau progresnya.</span></div>
 </div>
 </section>
 <section id="bedanya">
 <div class="wrap">
 <div class="reveal-item">
-<h2 data-i="bH">Lebih dari sekadar buku catatan.</h2>
-<p class="intro" data-i="bP">Bukan cuma tempat menyimpan angka. Dengan kasAdust, catatan lebih terorganisir, pergerakan uang ikut dihitung, dan kondisi keuangan jadi lebih mudah dipahami.</p>
+<i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><h2 data-i="bH">Lebih dari sekadar buku catatan.</h2>
+<p class="intro" data-i="bP">Catatan lebih rapi, pergerakan uang ikut dihitung, kondisi keuangan lebih jelas.</p>
 </div>
-<div class="g cr reveal-item"><span class="was" data-i="w1">Menghitung sisa uang sendiri tiap minggu</span><span class="now" data-i="n1">Dompetku menghitungnya untukmu: gaji dikurangi pengeluaran dan tabungan.</span></div>
-<div class="g cr reveal-item"><span class="was" data-i="w2">Pindah uang dari BCA ke SeaBank ikut tercatat sebagai pengeluaran</span><span class="now" data-i="n2">Transfer dan setoran tabungan dicatat terpisah, jadi pengeluaranmu tetap akurat.</span></div>
-<div class="g cr reveal-item"><span class="was" data-i="w3">Hutang dan piutang tercecer di kertas atau di kepala</span><span class="now" data-i="n3">Tercatat lengkap dengan sisa, persen lunas, dan tanggal jatuh tempo.</span></div>
-<div class="g cr reveal-item"><span class="was" data-i="w4">Target hanya satu angka besar</span><span class="now" data-i="n4">Tujuan dirinci per kebutuhan, lengkap dengan harga dan link belanja.</span></div>
-<div class="g cr reveal-item"><span class="was" data-i="w5">Catatan ikut hilang kalau ganti HP</span><span class="now" data-i="n5">Tersimpan di akunmu. Masuk dari HP atau PC mana pun.</span></div>
+<div class="g cr reveal-item"><span class="was ico"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></i><span class="tx" data-i="w1">Hitung sisa uang sendiri tiap minggu</span></span><span class="now ico"><i class="ib sm ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></i><span data-i="n1">Dompetku menghitungnya otomatis.</span></span></div>
+<div class="g cr reveal-item"><span class="was ico"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/></svg></i><span class="tx" data-i="w2">Pindah dana BCA ke SeaBank dihitung pengeluaran</span></span><span class="now ico"><i class="ib sm ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></i><span data-i="n2">Transfer dan tabungan dicatat terpisah.</span></span></div>
+<div class="g cr reveal-item"><span class="was ico"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.2 0 4 1.8 4 4"/></svg></i><span class="tx" data-i="w3">Utang dan piutang tercecer</span></span><span class="now ico"><i class="ib sm ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></i><span data-i="n3">Lengkap dengan sisa, persen lunas, dan jatuh tempo.</span></span></div>
+<div class="g cr reveal-item"><span class="was ico"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><span class="tx" data-i="w4">Target hanya satu angka besar</span></span><span class="now ico"><i class="ib sm ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></i><span data-i="n4">Dirinci per kebutuhan, dengan harga dan link.</span></span></div>
+<div class="g cr reveal-item"><span class="was ico"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></i><span class="tx" data-i="w5">Catatan hilang saat ganti HP</span></span><span class="now ico"><i class="ib sm ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></i><span data-i="n5">Tersimpan di akunmu, buka dari HP atau PC mana pun.</span></span></div>
 </div>
 </section>
 <section id="cara">
 <div class="wrap">
 <div class="reveal-item">
-<h2 data-i="cH">Mulai sederhana. Jalani lebih terarah.</h2>
-<p class="intro" data-i="cP">Atur keuangan awalmu, catat transaksi saat berjalan, lalu biarkan kasAdust membantu merangkum semuanya.</p>
+<i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></i><h2 data-i="cH">Mulai sederhana. Jalani lebih terarah.</h2>
+<p class="intro" data-i="cP">Atur keuangan awal, catat saat berjalan, kasAdust yang merangkum.</p>
 </div>
 <ol class="steps">
 <li class="g reveal-item">
-<h3 data-i="s1t">Daftar dengan email</h3>
-<p data-i="s1x">Satu akun untuk membuka datamu dari HP atau PC mana pun secara aman tersinkronisasi.</p>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M19 8v6M16 11h6"/></svg></i><h3 data-i="s1t">Daftar dengan email</h3>
+<p data-i="s1x">Satu akun untuk semua perangkat.</p>
 </li>
 <li class="g reveal-item">
-<h3 data-i="s2t">Atur keuangan awalmu</h3>
-<p data-i="s2d">Isi gaji bulan ini. Cukup satu angka, dan gaji tambahan bisa menyusul kapan saja.</p>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></i><h3 data-i="s2t">Atur keuangan awalmu</h3>
+<p data-i="s2d">Isi gaji bulan ini. Cukup satu angka.</p>
 </li>
 <li class="g reveal-item">
-<h3 data-i="s3t">Catat saat uang keluar</h3>
-<p data-i="s3x">Ketuk tombol + di tengah bawah. Cukup nama dan nominal, sisanya kasAdust yang merangkum.</p>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></i><h3 data-i="s3t">Catat saat uang keluar</h3>
+<p data-i="s3x">Ketuk + di bawah. Cukup nama dan nominal.</p>
 </li>
 </ol>
 </div>
 </section>
 <section id="testimoni">
 <div class="wrap">
-<div class="reveal-item" style="margin-bottom:14px"><span class="mini" data-i="tH">APA KATA MEREKA</span></div>
-<h2 class="reveal-item" data-i="tT">Dipercaya oleh mereka yang ingin keuangannya lebih terarah.</h2>
-<p class="intro reveal-item" data-i="tI">Lihat bagaimana kasAdust membantu berbagai kalangan mengontrol pengeluaran, menata multi-rekening, hingga meraih rencana impian.</p>
+<div class="reveal-item" style="margin-bottom:14px"><i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><br><span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span data-i="tH">APA KATA MEREKA</span></span></div>
+<h2 class="reveal-item" data-i="tT">Dipercaya yang ingin keuangannya lebih terarah.</h2>
+<p class="intro reveal-item" data-i="tI">Dari kontrol pengeluaran sampai rencana impian.</p>
 <div class="g reveal-item" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:22px 28px;margin-bottom:30px;align-items:center;">
 <div style="display:flex;align-items:center;gap:12px;">
-<span style="font-size:1.6rem;line-height:1;color:#f59e0b;">★</span>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i>
 <div>
-<div style="font-weight:800;font-size:1.1rem;line-height:1.2;">4.9 / 5.0</div>
+<div style="font-weight:700;font-size:1.1rem;line-height:1.2;">4.9 / 5.0</div>
 <small style="color:var(--muted);font-size:.8rem;" data-i="tS1">Kepuasan pengguna</small>
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:12px;">
-<span style="font-weight:800;font-size:1.5rem;line-height:1;color:var(--sage-d);">98%</span>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></i>
 <div>
-<div style="font-weight:800;font-size:1.02rem;line-height:1.2;" data-i="tS2t">Lebih Terkontrol</div>
+<div style="font-weight:700;font-size:1.02rem;line-height:1.2;">98% <span data-i="tS2t">Lebih Terkontrol</span></div>
 <small style="color:var(--muted);font-size:.8rem;" data-i="tS2d">Mengurangi pengeluaran impulsif</small>
 </div>
 </div>
 <div style="display:flex;align-items:center;gap:12px;">
-<span style="font-weight:800;font-size:1.5rem;line-height:1;color:var(--sage-d);">100%</span>
+<i class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i>
 <div>
-<div style="font-weight:800;font-size:1.02rem;line-height:1.2;" data-i="tS3t">Bebas Iklan &amp; Privat</div>
+<div style="font-weight:700;font-size:1.02rem;line-height:1.2;">100% <span data-i="tS3t">Bebas Iklan &amp; Privat</span></div>
 <small style="color:var(--muted);font-size:.8rem;" data-i="tS3d">Data aman terlindungi</small>
 </div>
 </div>
@@ -828,7 +851,7 @@ footer b{color:var(--text);font-size:1.1rem}
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">RP</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:700;font-size:.9rem;">RP</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Rian Pratama</h3>
 <small style="color:var(--muted);font-size:.8rem;" data-i="r1r">Freelancer &amp; Desainer Grafis</small>
@@ -836,17 +859,17 @@ footer b{color:var(--text);font-size:1.1rem}
 </div>
 <span style="color:#f59e0b;font-size:.9rem;letter-spacing:1px;">★★★★★</span>
 </div>
-<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r1q">"Dulu pusing tiap akhir bulan uang sisa berapa karena rekening BCA, Jago, dan e-wallet nyampur. Di kasAdust transfer antar akun gak dicatat sebagai pengeluaran, bener-bener akurat!"</p>
+<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r1q">"Transfer antar akun tidak dihitung pengeluaran. Akurat banget!"</p>
 </div>
 <div style="margin-top:16px;border-top:1px solid var(--glass-b);padding-top:10px;">
-<span class="mini" data-i="r1t">Multi-rekening &amp; Transfer</span>
+<span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/></svg><span data-i="r1t">Multi-rekening &amp; Transfer</span></span>
 </div>
 </div>
 <div class="g dc reveal-item" style="justify-content:space-between;">
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">NS</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:700;font-size:.9rem;">NS</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Nabila S.</h3>
 <small style="color:var(--muted);font-size:.8rem;">First-Jobber</small>
@@ -854,17 +877,17 @@ footer b{color:var(--text);font-size:1.1rem}
 </div>
 <span style="color:#f59e0b;font-size:.9rem;letter-spacing:1px;">★★★★★</span>
 </div>
-<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r2q">"Aplikasinya enteng banget dibuka di HP tanpa install aplikasi berat. Fitur Atur Gaji &amp; jatah harian bikin saya nggak boncos lagi sebelum tanggal 20."</p>
+<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r2q">"Ringan dibuka di HP. Jatah harian bikin nggak boncos sebelum tanggal 20."</p>
 </div>
 <div style="margin-top:16px;border-top:1px solid var(--glass-b);padding-top:10px;">
-<span class="mini" data-i="r2t">Batas Harian &amp; Gaji</span>
+<span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><span data-i="r2t">Batas Harian &amp; Gaji</span></span>
 </div>
 </div>
 <div class="g dc reveal-item" style="justify-content:space-between;">
 <div>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
 <div style="display:flex;gap:12px;align-items:center;">
-<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:800;font-size:.9rem;">DS</div>
+<div class="av" style="width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--fab);color:var(--fabt);font-weight:700;font-size:.9rem;">DS</div>
 <div>
 <h3 style="margin:0;font-size:1.05rem;">Dimas &amp; Sarah</h3>
 <small style="color:var(--muted);font-size:.8rem;" data-i="r3r">Menabung Pernikahan</small>
@@ -872,36 +895,36 @@ footer b{color:var(--text);font-size:1.1rem}
 </div>
 <span style="color:#f59e0b;font-size:.9rem;letter-spacing:1px;">★★★★★</span>
 </div>
-<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r3q">"Fitur Tujuan Masa Depan ngebantu banget breakdown target tabungan nikah per kebutuhan lengkap dengan link wishlist-nya. Terasa ada progres nyata tiap minggu!"</p>
+<p style="font-size:.95rem;line-height:1.6;color:var(--text);margin:0;" data-i="r3q">"Target tabungan nikah dirinci per kebutuhan, lengkap dengan link wishlist."</p>
 </div>
 <div style="margin-top:16px;border-top:1px solid var(--glass-b);padding-top:10px;">
-<span class="mini" data-i="r3t">Target &amp; Wishlist</span>
+<span class="mini tg"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span data-i="r3t">Target &amp; Wishlist</span></span>
 </div>
 </div>
 </div>
 </div>
 </section>
 <section id="pasang"><div class="wrap">
-  <h2 data-i="iH">Mulai rapikan keuanganmu hari ini.</h2>
-  <p class="intro" data-i="iP">Langkah kecil untuk pencatatan yang lebih teratur dan masa depan yang lebih terencana.</p>
+  <i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg></i><h2 data-i="iH">Mulai rapikan keuanganmu hari ini.</h2>
+  <p class="intro" data-i="iP">Langkah kecil untuk catatan yang lebih rapi.</p>
   <div class="dl"><div class="g dc" id="cardA" data-d="android"><span class="bdg" data-i="bdg">Untuk perangkat ini</span><div class="hd"><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><h3 data-i="cAn"></h3><small data-i="cAs"></small></div></div><p data-i="cAd"></p><div class="mt"><div><small data-i="mV">VERSI</small><b data-i="v">1.0.0</b></div><div><small data-i="mZ">UKURAN</small><b data-i="zA"></b></div><div><small data-i="mR">RILIS</small><b data-i="rel"></b></div></div><div class="acts"><button type="button" class="btn" data-inst data-i="bA">Pasang Lewat Chrome</button><button type="button" class="btn line" data-tab="android" data-i="bHi">Instalasi &amp; Riwayat</button></div></div><div class="g dc" id="rowI" data-d="ios"><span class="bdg" data-i="bdg">Untuk perangkat ini</span><div class="hd"><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 18h4"/></svg></span><div><h3 data-i="cIn"></h3><small data-i="cIs"></small></div></div><p data-i="cId">Ketuk Mulai Kelola Uang untuk membuka aplikasi di Safari, lalu tambahkan ke Layar Utama lewat menu Bagikan.</p><div class="mt"><div><small data-i="mV">VERSI</small><b data-i="v">1.0.0</b></div><div><small data-i="mZ">UKURAN</small><b data-i="zW"></b></div><div><small data-i="mR">RILIS</small><b data-i="rel"></b></div></div><div class="acts"><a class="btn" id="openApp" href="/app.html" data-i="bI">Mulai Kelola Uang</a><button type="button" class="btn line" data-tab="ios" data-i="bHi">Instalasi &amp; Riwayat</button></div></div><div class="g dc" id="rowA" data-d="desktop"><span class="bdg" data-i="bdg">Untuk perangkat ini</span><div class="hd"><span class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h3 data-i="cDn"></h3><small data-i="cDs"></small></div></div><p data-i="cDd"></p><div class="mt"><div><small data-i="mV">VERSI</small><b data-i="v">1.0.0</b></div><div><small data-i="mZ">UKURAN</small><b data-i="zW"></b></div><div><small data-i="mR">RILIS</small><b data-i="rel"></b></div></div><div class="acts"><button type="button" class="btn" id="instBtn" data-i="bD">Pasang Sekarang</button><button type="button" class="btn line" data-tab="desktop" data-i="bHi">Instalasi &amp; Riwayat</button></div></div></div><div class="g tabs" id="tabs"><div class="tl" role="tablist"><button type="button" role="tab" data-tab="android" aria-selected="false" data-i="tA"></button><button type="button" role="tab" data-tab="ios" aria-selected="false" data-i="tI"></button><button type="button" role="tab" data-tab="desktop" aria-selected="false" data-i="tD"></button></div><div class="tp2" data-p="android" role="tabpanel"><div><h4 data-i="hI">Instalasi dan pembaruan</h4><p class="rq" data-i="rA"></p><ol data-i="lA"><li>Buka kasadust.my.id di Chrome.</li><li>Tekan Pasang Sekarang, atau menu titik tiga lalu Pasang aplikasi.</li><li>Buka kasAdust dari layar utama dan masuk ke akunmu.</li></ol></div><div><h4 data-i="hR">Riwayat rilis</h4><p class="hs" data-i="yA"></p></div></div><div class="tp2" data-p="ios" role="tabpanel"><div><h4 data-i="hI">Instalasi dan pembaruan</h4><p class="rq" data-i="rI"></p><ol data-i="lI"><li>Ketuk Mulai Kelola Uang. Aplikasinya terbuka di Safari.</li><li>Ketuk ikon Bagikan.</li><li>Pilih Tambah ke Layar Utama.</li><li>Buka kasAdust dari layar utama dan masuk ke akunmu.</li></ol></div><div><h4 data-i="hR">Riwayat rilis</h4><p class="hs" data-i="yI"></p></div></div><div class="tp2" data-p="desktop" role="tabpanel"><div><h4 data-i="hI">Instalasi dan pembaruan</h4><p class="rq" data-i="rD"></p><ol data-i="lD"><li>Buka kasadust.my.id di Chrome atau Edge.</li><li>Tekan Pasang Sekarang, lalu konfirmasi di jendela browser.</li><li>Buka kasAdust dari menu Start, Launchpad, atau desktop.</li></ol></div><div><h4 data-i="hR">Riwayat rilis</h4><p class="hs" data-i="yD"></p></div></div></div><div class="stat" id="stat" role="status"></div>
   <div class="tot"><b id="cnt2">0</b><span data-i="iCnt">kali dipasang lewat halaman ini</span></div>
 </div></section>
 <section id="faq">
 <div class="wrap">
-<h2 class="reveal-item" data-i="qH">Pertanyaan yang sering muncul</h2>
+<i class="ib lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></i><h2 class="reveal-item" data-i="qH">Pertanyaan yang sering muncul</h2>
 <div style="margin-top:28px">
 <details class="g reveal-item">
-<summary data-i="q1">Apakah harus punya akun?</summary>
-<p data-i="a1x">Ya. Daftar dengan email dan password, lalu datamu bisa dibuka dari HP atau PC mana pun secara tersinkronisasi.</p>
+<summary><span class="qt"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></i><span data-i="q1">Apakah harus punya akun?</span></span></summary>
+<p data-i="a1x">Ya. Daftar dengan email dan password, datamu tersinkron di semua perangkat.</p>
 </details>
 <details class="g reveal-item">
-<summary data-i="q2">Apakah datanya aman?</summary>
-<p data-i="a2x">Data disimpan di database Supabase dengan aturan Row Level Security per akun, sehingga kamu hanya bisa mengakses datamu sendiri.</p>
+<summary><span class="qt"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span data-i="q2">Apakah datanya aman?</span></span></summary>
+<p data-i="a2x">Tersimpan di Supabase dengan aturan akses per akun. Hanya kamu yang bisa membukanya.</p>
 </details>
 <details class="g reveal-item">
-<summary data-i="q5">Apakah bisa dipakai tanpa dipasang?</summary>
-<p data-i="a5x">Tentu bisa. Buka kasadust langsung lewat browser apa saja, semua fitur dan tampilan berjalan persis sama.</p>
+<summary><span class="qt"><i class="ib sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><span data-i="q5">Apakah bisa dipakai tanpa dipasang?</span></span></summary>
+<p data-i="a5x">Bisa. Buka lewat browser mana pun, fiturnya sama persis.</p>
 </details>
 </div>
 </div>
@@ -922,8 +945,8 @@ footer b{color:var(--text);font-size:1.1rem}
 <div class="floating-cta-text" data-i="fcT">Biar uangmu lebih terarah.</div>
 </div>
 <div class="floating-cta-actions">
-<a class="floating-cta-sub" href="#beda" data-i="mF">Fitur</a>
-<a class="floating-cta-btn" href="#pasang" data-i="fcB">Mulai Sekarang</a>
+<a class="floating-cta-sub" href="#beda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span data-i="mF">Fitur</span></a>
+<a class="floating-cta-btn" href="#pasang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg><span data-i="fcB">Mulai Sekarang</span></a>
 </div>
 </div>
 <script>
@@ -949,6 +972,8 @@ iH:"Start tidying up your finances today.",iP:"A small step toward tidier record
 qH:"Frequently asked questions",q1:"Do I need an account?",a1:"Yes. Sign up with an email and password, then open your data from any phone or PC.",q2:"Is my data safe?",a2:"Data is stored in Supabase with per-account access rules, so you can only open your own data.",q5:"Can I use it without installing?",a5:"Yes. Open kasadust.my.id in your browser, it's exactly the same.",footApp:"Open kasAdust",
 aN:"Name",aA:"Amount (Rp)",c1:"Food",c2:"Transport",c3:"Shopping",c4:"Fun",c5:"Rent",stReady:"Ready. Tap Install Now.",stNo:"This browser isn't showing an install button. Try the browser menu (Install app), or just open kasAdust directly.",stIos:"On iPhone and iPad, install through Safari. Follow the steps above.",stDone:"Installed. Thanks!",stInst:"kasAdust is already installed on this device."}};
 Object.assign(D.id,{"nK": "Kelebihan", "nC": "Cara Mulai", "nTs": "Testimoni", "nF": "FAQ", "nS": "Setelan", "fcT": "Biar uangmu lebih terarah.", "fcB": "Mulai Sekarang", "s1x": "Satu akun untuk membuka datamu dari HP atau PC mana pun secara aman tersinkronisasi.", "s3x": "Ketuk tombol + di tengah bawah. Cukup nama dan nominal, sisanya kasAdust yang merangkum.", "a1x": "Ya. Daftar dengan email dan password, lalu datamu bisa dibuka dari HP atau PC mana pun secara tersinkronisasi.", "a2x": "Data disimpan di database Supabase dengan aturan Row Level Security per akun, sehingga kamu hanya bisa mengakses datamu sendiri.", "a5x": "Tentu bisa. Buka kasadust langsung lewat browser apa saja, semua fitur dan tampilan berjalan persis sama.", "tH": "APA KATA MEREKA", "tT": "Dipercaya oleh mereka yang ingin keuangannya lebih terarah.", "tI": "Lihat bagaimana kasAdust membantu berbagai kalangan mengontrol pengeluaran, menata multi-rekening, hingga meraih rencana impian.", "tS1": "Kepuasan pengguna", "tS2t": "Lebih Terkontrol", "tS2d": "Mengurangi pengeluaran impulsif", "tS3t": "Bebas Iklan &amp; Privat", "tS3d": "Data aman terlindungi", "r1r": "Freelancer &amp; Desainer Grafis", "r1q": "\"Dulu pusing tiap akhir bulan uang sisa berapa karena rekening BCA, Jago, dan e-wallet nyampur. Di kasAdust transfer antar akun gak dicatat sebagai pengeluaran, bener-bener akurat!\"", "r1t": "Multi-rekening &amp; Transfer", "r2q": "\"Aplikasinya enteng banget dibuka di HP tanpa install aplikasi berat. Fitur Atur Gaji &amp; jatah harian bikin saya nggak boncos lagi sebelum tanggal 20.\"", "r2t": "Batas Harian &amp; Gaji", "r3r": "Menabung Pernikahan", "r3q": "\"Fitur Tujuan Masa Depan ngebantu banget breakdown target tabungan nikah per kebutuhan lengkap dengan link wishlist-nya. Terasa ada progres nyata tiap minggu!\"", "r3t": "Target &amp; Wishlist", "bdI": "Dirancang agar kamu tidak lagi bingung dengan catatan yang tercecer atau hitungan manual yang bikin lelah.", "abS2": "CATAT HARI INI • PAHAMI KEADAANMU • RENCANAKAN MASA DEPANMU", "ft": "© 2026 kasAdust by adust. Catat Uang, Pahami Keadaan, Rencanakan Masa Depan.", "dA2": "3 rekening &amp; aset", "dT": "Tujuan Tabungan", "dT2": "Dana darurat: Rp 3.000.000", "dS": "Pengeluaran bulan ini", "sisaDari": "Sisa dari Gaji ", "sis": "sisa"});Object.assign(D.en,{"nK": "Benefits", "nC": "How It Works", "nTs": "Testimonials", "nF": "FAQ", "nS": "Settings", "fcT": "Keep your money on track.", "fcB": "Start Now", "s1x": "One account to open your data, securely synced, from any phone or PC.", "s3x": "Tap the + button at the bottom center. Just a name and an amount, and kasAdust summarizes the rest.", "a1x": "Yes. Sign up with an email and password, then open your synced data from any phone or PC.", "a2x": "Data is stored in a Supabase database with per-account Row Level Security, so you can only access your own data.", "a5x": "Of course. Open kasadust in any browser, every feature and view works exactly the same.", "tH": "WHAT THEY SAY", "tT": "Trusted by people who want their finances on track.", "tI": "See how kasAdust helps all kinds of people control spending, organize multiple accounts, and reach their dream plans.", "tS1": "User satisfaction", "tS2t": "More Under Control", "tS2d": "Less impulsive spending", "tS3t": "Ad-Free &amp; Private", "tS3d": "Your data is protected", "r1r": "Freelancer &amp; Graphic Designer", "r1q": "\"I used to get a headache every month-end working out what was left, because my BCA, Jago, and e-wallet accounts were all mixed up. In kasAdust, transfers between accounts aren't logged as spending, so it's really accurate!\"", "r1t": "Multi-Account &amp; Transfers", "r2q": "\"The app is really light to open on my phone, with no heavy install. The Set Salary and daily allowance features keep me from running out of money before the 20th.\"", "r2t": "Daily Limit &amp; Salary", "r3r": "Saving for a Wedding", "r3q": "\"The Future Goals feature really helps break down our wedding savings target by need, with wishlist links included. We feel real progress every week!\"", "r3t": "Goals &amp; Wishlist", "bdI": "Designed so you are no longer confused by scattered notes or tiring manual calculations.", "abS2": "LOG TODAY • UNDERSTAND YOUR SITUATION • PLAN YOUR FUTURE", "ft": "© 2026 kasAdust by adust. Log Today, Understand Your Situation, Plan Your Future.", "dA2": "3 accounts &amp; assets", "dT": "Savings Goals", "dT2": "Emergency fund: Rp 3,000,000", "dS": "Spending this month", "sisaDari": "Left from salary ", "sis": "left"});
+Object.assign(D.id,{"abH": "Uangmu banyak urusannya. Atur lebih mudah.", "abP": "Dari transaksi kecil sampai rencana besar, semua terpantau di satu tempat.", "abA": "Catat hari ini", "abB": "Pahami keadaanmu", "abC": "Rencanakan masa depan", "lead": "Pengeluaran, saldo, utang, sampai target. Semua tercatat di kasAdust.", "fine": "Dari browser, di HP maupun PC.", "bdI": "Tak ada lagi catatan tercecer atau hitungan manual.", "f1d": "Cash atau digital, semua tercatat. Tanpa mengandalkan ingatan.", "f2d": "Pemasukan, pengeluaran, dan saldo terlihat jelas.", "f3d": "Pantau uang di semua rekening dan dompet.", "f4d": "Pindah antar rekening dicatat sebagai transfer, bukan pengeluaran.", "f5d": "Catat utang dan piutang, lengkap dengan sisa dan progres lunas.", "f6d": "Liburan, nikah, atau dana darurat. Buat target dan pantau progresnya.", "bP": "Catatan lebih rapi, pergerakan uang ikut dihitung, kondisi keuangan lebih jelas.", "cP": "Atur keuangan awal, catat saat berjalan, kasAdust yang merangkum.", "s1x": "Satu akun untuk semua perangkat.", "s2d": "Isi gaji bulan ini. Cukup satu angka.", "s3x": "Ketuk + di bawah. Cukup nama dan nominal.", "tT": "Dipercaya yang ingin keuangannya lebih terarah.", "tI": "Dari kontrol pengeluaran sampai rencana impian.", "r1q": "\"Transfer antar akun tidak dihitung pengeluaran. Akurat banget!\"", "r2q": "\"Ringan dibuka di HP. Jatah harian bikin nggak boncos sebelum tanggal 20.\"", "r3q": "\"Target tabungan nikah dirinci per kebutuhan, lengkap dengan link wishlist.\"", "iP": "Langkah kecil untuk catatan yang lebih rapi.", "a1x": "Ya. Daftar dengan email dan password, datamu tersinkron di semua perangkat.", "a2x": "Tersimpan di Supabase dengan aturan akses per akun. Hanya kamu yang bisa membukanya.", "a5x": "Bisa. Buka lewat browser mana pun, fiturnya sama persis.", "w1": "Hitung sisa uang sendiri tiap minggu", "n1": "Dompetku menghitungnya otomatis.", "w2": "Pindah dana BCA ke SeaBank dihitung pengeluaran", "n2": "Transfer dan tabungan dicatat terpisah.", "w3": "Utang dan piutang tercecer", "n3": "Lengkap dengan sisa, persen lunas, dan jatuh tempo.", "w4": "Target hanya satu angka besar", "n4": "Dirinci per kebutuhan, dengan harga dan link.", "w5": "Catatan hilang saat ganti HP", "n5": "Tersimpan di akunmu, buka dari HP atau PC mana pun."});
+Object.assign(D.en,{"abH": "Your money has a lot going on. Manage it easily.", "abP": "From small purchases to big plans, all tracked in one place.", "abA": "Log today", "abB": "Understand your situation", "abC": "Plan your future", "lead": "Spending, balance, debts, and goals, all tracked in kasAdust.", "fine": "From your browser, on phone or PC.", "bdI": "No more scattered notes or manual math.", "f1d": "Cash or digital, all logged. No relying on memory.", "f2d": "Income, spending, and balance at a glance.", "f3d": "Track money across all accounts and wallets.", "f4d": "Moves between accounts count as transfers, not spending.", "f5d": "Track debts and receivables, with balance and payoff progress.", "f6d": "Trips, weddings, or an emergency fund. Set targets and track progress.", "bP": "Tidier records, money movement counted, a clearer picture of your finances.", "cP": "Set up, log as you go, and kasAdust summarizes.", "s1x": "One account for all your devices.", "s2d": "Enter this month's salary. Just one number.", "s3x": "Tap + at the bottom. Just a name and amount.", "tT": "Trusted by people who want clearer finances.", "tI": "From spending control to dream plans.", "r1q": "\"Transfers between accounts aren't counted as spending. So accurate!\"", "r2q": "\"Light on my phone. Daily limits keep me from running out before the 20th.\"", "r3q": "\"Wedding savings broken down by need, wishlist links included.\"", "iP": "A small step toward tidier records.", "a1x": "Yes. Sign up with email and password; your data syncs across devices.", "a2x": "Stored in Supabase with per-account access rules. Only you can open it.", "a5x": "Yes. Open it in any browser; every feature works the same.", "w1": "Working out what is left every week", "n1": "My Balance calculates it for you.", "w2": "Moving BCA to SeaBank counts as spending", "n2": "Transfers and savings are logged separately.", "w3": "Debts and receivables scattered around", "n3": "Balance, percent paid, and due date included.", "w4": "A goal is just one big number", "n4": "Broken down by need, with prices and links.", "w5": "Notes vanish when you switch phones", "n5": "Saved to your account, open from any phone or PC."});
 var lang="id",count=null,statKey="",CK=["c1","c2","c3","c4"],pickC="c1",GAJI=6500000;
 try{var sl=localStorage.getItem("lang-v1");if(sl==="en"||sl==="id")lang=sl}catch(e){}
 function t(k){return (D[lang]&&D[lang][k])||D.id[k]||""}
