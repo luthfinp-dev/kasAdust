@@ -1,8 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<!--
+  PENGINGAT TERJEMAHAN (ID <-> EN), baca ini tiap kali menambah fitur atau teks baru:
+  1. Teks sumber ditulis dalam Bahasa Indonesia. Versi Inggris dicari di kamus EN (Object.assign(EN,{"teks ID":"English text"})) dan aturan RX
+     di skrip I18N. Teks yang berisi angka/nama dinamis (misal "3 hari lagi") butuh aturan RX, bukan kunci biasa.
+  2. Teks yang dibuat lewat JavaScript (toast, pesan error, balasan Dustybot, label SVG) tetap lewat kamus yang sama,
+     kecuali pakai pasangan langsung t("ID","EN") atau L("ID","EN").
+  3. Jangan menulis teks Inggris langsung sebagai teks sumber (app sumbernya Indonesia).
+  4. Cek hasilnya: buka app dengan  ?i18n=1  (atau tambahkan  #i18n  di alamat). Pil kuning "i18n" muncul kalau ada teks
+     yang belum diterjemahkan; ketuk untuk melihat dan menyalin daftarnya. Matikan dengan  ?i18n=0  atau  #i18n-off.
+  5. Teks Inggris biasanya lebih panjang: pastikan tombol, chip, dan bar tidak terpotong (lihat fungsi fit teks otomatis).
+-->
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-TG2/Q2TyvIA/b13lbndS6v1e/2e1D3NPur0a3l2h2dA=' 'sha256-Z6cabpOd1Hg5fta7SIC245LpeGE44OSFnAlnuYNeYvM=' 'sha256-hkNz8fwx603T6hzz5/uk1jM5czZ1/Y+NoKwdi0zO6bI=' 'sha256-NFXOaawsled+0VnUfqEANuTsIhwbVpPKfDJk360sHTk=' 'sha256-e/GAxhsPaRdmCzzdhWZ1LCEk4pbbTX3eOZxNF9yJUg0=' 'sha256-iouQkp94UyL1RbdoQjUzqhe3ypll2XHyolJ4C6gDpBI=' 'sha256-7UgqBiouM3GZIKcqeDIDQpl89hO40SIy4WyF3izDRTo=' 'sha256-iuCCvgqTwke9DJPa25MXDJ2LD6OwfX3ZwTrgeLPoPyA=' 'sha256-l9snwYHS61IygpMBfk9kK8NoJSlB+0sdKOYBm0qDUnA=' 'sha256-X02nJIztg/iB41k7UzzQ6xcSLALfgz5j/quM0NqMPYQ=' 'sha256-ccWPijmswktlPONDjc6nrQscZ9mrvNga3PP8l6xLaQk=' 'sha256-AkfpKQDFGGIwUfOGqA/SSznlOKbc3SpOsbiRu65RpGE=' 'sha256-CN8CIKtkWVQER3gHeTquZnN9YZDAaxyqmVDjU3P1osE=' 'sha256-EVN+QAeTVZ6L/2Oxx6WiyWA8uLVUg27qhRmVZaA70W8=' 'sha256-Vx9iH9C2Y8SSv/yrDCbL7FGmzEuYeS17lt9Q1hPPtvE=' 'sha256-GUSt2rsJoiCDQL4yjS1b7Hk8hpJ0z8rVvYFbGtxB9e8=' 'sha256-nmFHIuDlqozy88XGQdEtp8XnuQqd3sRYbo9BaELrVH4=' 'sha256-++PB59htwbn21z/D7uWkJeMiHLTEePKaX0kd9BBSjxA=' 'sha256-SG1N6iXuOT8VkuZIBTXIc/yGfWbsa0AaIDcSHUjcdvU=' 'sha256-aGJwKbe3Hzp7ymG9hYZh4M4Ajf5eipML/5XksAsA5II=' 'sha256-ogMXSPJQRSYtIcIp8E/IGFVkmdOB0F0CIBJv8uEMsPk=' ; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-TG2/Q2TyvIA/b13lbndS6v1e/2e1D3NPur0a3l2h2dA=' 'sha256-Z6cabpOd1Hg5fta7SIC245LpeGE44OSFnAlnuYNeYvM=' 'sha256-hkNz8fwx603T6hzz5/uk1jM5czZ1/Y+NoKwdi0zO6bI=' 'sha256-NFXOaawsled+0VnUfqEANuTsIhwbVpPKfDJk360sHTk=' 'sha256-e/GAxhsPaRdmCzzdhWZ1LCEk4pbbTX3eOZxNF9yJUg0=' 'sha256-iouQkp94UyL1RbdoQjUzqhe3ypll2XHyolJ4C6gDpBI=' 'sha256-7UgqBiouM3GZIKcqeDIDQpl89hO40SIy4WyF3izDRTo=' 'sha256-7OCbOC5cdThztXJh23jjEhzTpmAoGD/afui8J50d/BU=' 'sha256-5s6gELUbTRzmMHR/H8gB0iUu0udOhFlhn/FQ3SK2O/I=' 'sha256-X02nJIztg/iB41k7UzzQ6xcSLALfgz5j/quM0NqMPYQ=' 'sha256-ccWPijmswktlPONDjc6nrQscZ9mrvNga3PP8l6xLaQk=' 'sha256-AkfpKQDFGGIwUfOGqA/SSznlOKbc3SpOsbiRu65RpGE=' 'sha256-CN8CIKtkWVQER3gHeTquZnN9YZDAaxyqmVDjU3P1osE=' 'sha256-EVN+QAeTVZ6L/2Oxx6WiyWA8uLVUg27qhRmVZaA70W8=' 'sha256-Vx9iH9C2Y8SSv/yrDCbL7FGmzEuYeS17lt9Q1hPPtvE=' 'sha256-GUSt2rsJoiCDQL4yjS1b7Hk8hpJ0z8rVvYFbGtxB9e8=' 'sha256-nmFHIuDlqozy88XGQdEtp8XnuQqd3sRYbo9BaELrVH4=' 'sha256-++PB59htwbn21z/D7uWkJeMiHLTEePKaX0kd9BBSjxA=' 'sha256-SG1N6iXuOT8VkuZIBTXIc/yGfWbsa0AaIDcSHUjcdvU=' 'sha256-aGJwKbe3Hzp7ymG9hYZh4M4Ajf5eipML/5XksAsA5II=' 'sha256-ogMXSPJQRSYtIcIp8E/IGFVkmdOB0F0CIBJv8uEMsPk=' ; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -841,10 +852,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 4px;padding:0
 .gopt:active{transform:translateY(-1px) scale(.985)}
 .gopt.primary{background:linear-gradient(150deg,var(--sage-d) 0%,var(--sage) 100%);border-color:transparent;box-shadow:0 20px 40px -20px var(--sage),inset 0 1px 0 rgba(255,255,255,.35)}
 .gopt.primary:hover{filter:brightness(1.06)}
-.gback{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 0;width:max-content;padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
-.gback svg{width:16px;height:16px;display:block}
-.gback:hover{color:var(--text);background:var(--chip)}
-.gback:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 .gico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:22px;border-radius:14px;background:rgba(127,127,127,.16)}
 .gopt:not(.primary) .gico{background:var(--chip);color:var(--sage-d)}
 .gico svg{width:22px;height:22px;display:block}
@@ -1921,7 +1928,6 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     <button type="button" class="gopt primary" id="gInstall"><span class="gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5v1.2A2.3 2.3 0 0 0 6.8 20h10.4a2.3 2.3 0 0 0 2.3-2.3v-1.2"/></svg></span><span class="gtx"><b>Install aplikasi</b><small>Terbuka seperti aplikasi di komputer, tanpa tab browser.</small></span><span class="garr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
     <button type="button" class="gopt" id="gWeb"><span class="gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5Z"/></svg></span><span class="gtx"><b>Lanjut di website</b><small>Langsung masuk lewat browser ini.</small></span><span class="garr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
   </div>
-  <a class="gback" href="/?landing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kembali ke beranda</a>
 </div></div>
 <div class="welcome wl" id="welcome"><div class="wcard">
   <div class="wlang" role="group" aria-label="Language" data-notr><button type="button" data-lang="en">EN</button><button type="button" data-lang="id">ID</button></div>
@@ -2099,7 +2105,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
       <button type="button" role="tab" class="gtab k1" data-k="1" aria-selected="false"><span class="gti" data-ic="debt"></span><span class="gtl">Hutang</span></button>
       <button type="button" role="tab" class="gtab k2" data-k="2" aria-selected="false"><span class="gti" data-ic="recv"></span><span class="gtl">Piutang</span></button>
     </div>
-    <div class="ghead" id="gHead" hidden><span class="ght" id="gHeadT"></span><button type="button" class="small" id="gSeeAll" aria-expanded="false">See all</button></div>
+    <div class="ghead" id="gHead" hidden><span class="ght" id="gHeadT"></span><button type="button" class="small" id="gSeeAll" aria-expanded="false">Lihat semua</button></div>
     <div id="gList"></div>
     <div class="gtot" id="gTot"></div>
     <div class="gacts" id="gActs" hidden></div>
@@ -2243,7 +2249,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
       <button type="button" class="sxr" id="sxTour"><svg class="sxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg><span class="l">Panduan</span><svg class="sxi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <span id="sxMasukanRow" hidden><button type="button" class="sxr" data-go="masukan"><svg class="sxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="l">Masukan</span><svg class="sxi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span>
     </div>
-    <div class="sxl sxsolo"><button type="button" class="sxr center danger" id="sxOut">Sign out</button></div>
+    <div class="sxl sxsolo"><button type="button" class="sxr center danger" id="sxOut">Keluar</button></div>
   </div>
   <div class="sxb" data-t="set" id="sxBar" hidden>
     <button type="button" id="sxBack" aria-label="Kembali"><svg class="sxi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -2386,7 +2392,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
       <button type="button" class="pm-item" id="pmNew"><i data-ic="bell"></i>Yang baru<span class="pm-pill" id="pmNewN" hidden></span></button>
       <button type="button" class="pm-item" id="pmSettings"><i data-ic="sliders"></i>Pengaturan</button>
       <button type="button" class="pm-item" id="pmWelcome" hidden><i data-ic="home"></i>Layar sambutan</button>
-      <button type="button" class="pm-item pm-danger" id="pmSwitch"><i data-ic="out"></i>Sign out</button>
+      <button type="button" class="pm-item pm-danger" id="pmSwitch"><i data-ic="out"></i>Keluar</button>
       <div class="pm-note" id="pmSwitchNote" hidden></div>
     </div>
   </section>
@@ -2543,7 +2549,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     "Pantau keuangan dari jajan harian sampai target besar.":"A clearer view of your finances, from daily spending to long-term goals.",
     "Selamat datang lagi":"Welcome back","Masuk untuk lanjut":"Sign in to continue",
     "Mulai tanpa ribet":"Start with ease","Buat akun baru":"Create an account",
-"Mau buka lewat mana?":"Choose how to open the app.","Kembali ke beranda":"Back to home","Install aplikasi":"Install app","Lanjut di website":"Continue on the website","Terbuka seperti aplikasi di komputer, tanpa tab browser.":"Open it like a desktop app, without a browser tab.","Langsung masuk lewat browser ini.":"Sign in right here in this browser.",
+"Mau buka lewat mana?":"Choose how to open the app.","Install aplikasi":"Install app","Lanjut di website":"Continue on the website","Terbuka seperti aplikasi di komputer, tanpa tab browser.":"Open it like a desktop app, without a browser tab.","Langsung masuk lewat browser ini.":"Sign in right here in this browser.",
 "Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.":"This app needs JavaScript. Please enable JavaScript in your browser.",
 "Pencatatan Pengeluaran":"Expense Tracker",
 "Pencatatan Pengeluaran By adusT":"Expense Tracker By adusT",
@@ -2669,6 +2675,10 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
   Object.assign(EN,{"Akun, keamanan, tampilan, dan bantuan.":"Account, security, appearance and help.","Keamanan":"Security","Tampilan":"Appearance","Masukan":"Feedback","Kamu dan statusmu di aplikasi ini.":"You and your status in this app.","Akun yang sedang dipakai di perangkat ini.":"The account in use on this device.","Status data akunmu.":"Your account data status.","Panduan":"Guide","Lihat lagi tur singkat aplikasi.":"Replay the short app tour.","Ganti akun atau keluar dari perangkat ini.":"Switch accounts or sign out on this device.","Masuk & keamanan":"Sign-in & security","Cara kasAdust memastikan ini kamu.":"How kasAdust knows it's you.","Minta PIN setiap kali membuka aplikasi.":"Ask for your PIN every time the app opens.","Ganti PIN dengan yang baru.":"Replace your PIN with a new one.","Warna dan suasana aplikasi.":"Colors and mood of the app.","Pilih bahasa tampilan aplikasi.":"Choose the app language.","Atur cara geser dan efek ikon di navbar bawah.":"How swiping and icon effects work on the bottom navbar.","Langsung sampai ke pembuat aplikasi.":"Goes straight to the app's maker."});
   Object.assign(EN,{"Preferensi":"Preferences","Bantuan":"Help","Kembali":"Back","Navbar":"Navbar"});
   Object.assign(EN,{"Putih, abu, dan hitam":"White, grey and black"});
+  /* === Terjemahan tambahan (audit i18n) === */
+  Object.assign(EN,{"Kembali ke login": "Back to login","Lupa PIN?": "Forgot PIN?","Kamu akan keluar dari akun, lalu masuk lagi. PIN di perangkat ini akan dihapus.": "You will be signed out of your account and need to sign in again. The PIN on this device will be removed.","Keluar akun": "Sign out","Keluar akun sekarang juga menghapus data keuangan dari perangkat.": "Signing out now also removes your financial data from this device.","Masukkan PIN": "Enter PIN","Masukkan PIN lama": "Enter old PIN","Masukkan PIN saat ini": "Enter current PIN","Buat PIN baru": "Create new PIN","Ulangi PIN": "Repeat PIN","PIN salah.": "Wrong PIN.","4 angka": "4 digits","Terlalu banyak percobaan. Coba lagi dalam": "Too many attempts. Try again in","Aplikasi ditutup": "App closed","Buka lagi": "Reopen","Memulihkan aplikasi...": "Restoring app...","Data disembunyikan. Untuk keluar penuh, geser app dari daftar app terbuka.": "Data hidden. To fully exit, swipe the app away from your recent apps list.","Reset gagal": "Reset failed","Lihat semua": "See all","Tampilkan lebih sedikit": "Show less","Tagihan bulanan": "Monthly bills","Tambah tagihan": "Add bill","Bayar tagihan": "Pay bill","Edit tagihan": "Edit bill","Nama tagihan": "Bill name","Tagihan listrik": "Electricity bill","Paket internet": "Internet plan","Dibayar dari": "Paid from","Isi nama tagihan.": "Enter the bill name.","Isi nominal bayar.": "Enter the payment amount.","Isi nominal tagihan.": "Enter the bill amount.","Pilih sumber pembayaran.": "Choose a payment source.","Pilih sumber saldo yang valid.": "Choose a valid balance source.","Pilih tanggalnya.": "Choose the date.","Pilih tujuan": "Choose a goal","Pilih tujuan yang dibayar/dikelola.": "Choose the goal to pay or manage.","Pilih aset tujuan uangnya.": "Choose the asset the money goes to.","Tagihan dibayar": "Bill paid","Hutang dibayar": "Debt paid","Tagihan dihapus": "Bill deleted","Tagihan disimpan": "Bill saved","Jadwal dihapus": "Schedule deleted","Jadwal disimpan": "Schedule saved","Bulan dihapus": "Month deleted","Riwayat dihapus": "History deleted","Riwayat saldo": "Balance history","Belum ada tagihan. Tambahkan listrik, wifi, dll.": "No bills yet. Add electricity, Wi-Fi, etc.","Jatuh tempo, tiap tanggal": "Due on the same day every month","Tiap tanggal": "Every month on day","Melebihi sisa hutang.": "Exceeds the remaining debt.","Kamu akan membayar": "You will pay","Belum ada sumber": "No source yet","Belum ada pemasukan": "No income yet","Belum ada pengeluaran": "No spending yet","Belum ada transaksi untuk diekspor": "No transactions to export yet","Tanpa aset": "No asset","Jangan ubah saldo (catatan lama)": "Don't change the balance (old record)","Saldo yang dipilih berkurang sebesar total piutang. Pilih \"Jangan ubah saldo\" kalau ini catatan lama.": "The selected balance decreases by the total receivable. Choose \"Don't change the balance\" if this is an old record.","Saldo yang dipilih bertambah sebesar total hutang. Pilih \"Jangan ubah saldo\" kalau ini catatan lama.": "The selected balance increases by the total debt. Choose \"Don't change the balance\" if this is an old record.","Uang dipinjamkan dari": "Money lent from","Uang pinjaman masuk ke": "Loan money goes into","Total piutang (Rp)": "Total receivable (Rp)","Sudah terpakai": "Already used","Form transaksi tidak bisa dibuka": "The transaction form could not be opened","Foto tidak bisa dibaca": "The photo could not be read","Nama maksimal 30 karakter.": "Name can be at most 30 characters.","Pinjaman ke teman": "Loan to a friend","Makan malam keluarga": "Family dinner","Makan siang warteg": "Warteg lunch","Pemasukan otomatis": "Automatic income","Jadwal pemasukan": "Income schedule","Simpan jadwal": "Save schedule","Hari": "Day","Senin": "Monday","Selasa": "Tuesday","Rabu": "Wednesday","Kamis": "Thursday","Jumat": "Friday","Sabtu": "Saturday","Minggu": "Sunday","Mati": "Off","Aktif": "Active","Ekspor": "Export","Salin": "Copy","Batas": "Limit","Batas harianmu": "Your daily limit","Penuh: kartu dan ikon berwarna. Nominal saja: hanya angka (pengeluaran merah, pemasukan hijau). Mati: polos abu-abu dan hitam.": "Full: colored cards and icons. Amounts only: just the numbers (spending red, income green). Off: plain gray and black.","hari berhemat": "days under budget","Rekening": "Account","Kartu": "Card","Emas": "Gold","Perak": "Silver","Tabungan": "Savings","Tampilkan logo": "Show logo","Nomor kartu": "Card number","Kartu rekening Dompetku": "MyBalance account cards","Gaji terpakai": "Salary used","Pengeluaran, ketuk untuk maskot": "Spending, tap for the mascot","Dari dompet atau aset": "From wallet or asset","Ke dompet atau aset": "To wallet or asset","Ketik nama asal": "Type the source name","Ketik nama tujuan": "Type the destination name","Mode aksen warna": "Accent color mode","Streak berhemat": "Saving streak","Jenis gaji": "Salary type","Mode batas harian": "Daily limit mode","Aduh, rem dulu belanjanya!": "Whoa, slow down the spending!","Kritis! Kantong sudah jebol!!": "Critical! Your wallet is blown out!!","Waspada! Pengeluaran Boros": "Careful! Overspending","Hebat! Pertahankan konsistensi ini": "Great! Keep up this consistency","Terus pertahankan ritme ini ya": "Keep up this rhythm","Mode Hemat! +Tabungan": "Saving mode! +Savings","Target tabungan makin dekat": "Your savings goal is getting closer","Atur batas harian untuk memulai streak": "Set a daily limit to start your streak","Hari beruntun tanpa melewati batas harian": "Consecutive days without exceeding the daily limit","Jangan lupa hutang": "Don't forget your debts","Jangan lupa nabung.": "Don't forget to save.","Udah isi pengeluaran hari ini?": "Have you logged today's spending yet?","Dustybot hanya menjawab soal keuangan dan cara memakai app ini.": "Dustybot only answers questions about finances and how to use this app.","Hari ini habis berapa?": "How much did I spend today?","Hutang apa yang belum dibayar?": "Which debts are unpaid?","Saldoku berapa?": "What's my balance?","Tabunganku berapa?": "How much have I saved?","Pengeluaran terbesar bulan ini": "Biggest spending this month","Cara catat hutang": "How to record debt","Cara masukin uang": "How to add money","Cara nyimpen uang": "How to save money","Tab baru": "New tab","Instal aplikasi": "Install app","Catat pengeluaran": "Record expense","Catat cepat": "Quick add","Ketuk untuk mencatat pengeluaran": "Tap to record an expense","Info aplikasi": "App info","Buka URL": "Open URL","Tambah ke Layar Utama": "Add to Home Screen","Buka di Safari": "Open in Safari","Cetak": "Print","Pintasan baru": "New shortcut","+ Tambah tindakan": "+ Add action","Ketuk Belakang": "Back Tap","Ketuk Dua Kali": "Double Tap","Ketuk Tiga Kali": "Triple Tap","→ Catat cepat": "→ Quick add","Pintasan lain": "More shortcuts","Buka Pintasan": "Open Shortcuts","Jenis HP": "Phone type"});
+  Object.assign(EN,{"Struk":"Receipt","Jatuh tempo":"Due date","Kelola gaji, belum diisi":"Manage salary, not set yet","Rata-rata/hari":"Average/day","Contoh":"Sample","Menikah":"Wedding","Saham":"Stocks"});
+  Object.assign(EN,{"Makan": "Food", "Kalender jatuh tempo": "Due-date calendar", "Ulangi": "Repeat"});
   Object.assign(EN,{"Geser untuk bayar":"Slide to pay","Lepas untuk konfirmasi":"Release to confirm","Dibayar":"Paid"});
   Object.assign(EN,{"Keluar aplikasi":"Close app","Belum bisa ditutup otomatis":"Can\u2019t close automatically","Geser aplikasi dari daftar app untuk keluar":"Swipe the app away from your recent apps to exit"});
   Object.assign(EN,{"Ubah password":"Change password","Ganti password akun kamu.":"Change your account password.","Password lama":"Current password","Password baru":"New password","Ulangi password baru":"Repeat new password","Simpan password":"Save password","Isi password lama.":"Enter your current password.","Password lama salah.":"Current password is incorrect.","Password berhasil diganti.":"Password changed successfully.","Belum masuk. Muat ulang halaman.":"Not signed in. Reload the page."});
@@ -2819,7 +2829,14 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
    [/^Cadangan digabungkan: (.+)\.$/,function(m){return "Backup merged: "+cnt(m[1])+"."}],
    [/^Dibuat: (.+)$/,function(m){return "Created: "+m[1]}],
    [/^(\d+) data tidak valid dilewati\.$/,function(m){return m[1]+" invalid items skipped."}],
-   [/^Hapus (.+)$/,function(m){return "Delete "+tt(m[1])}]
+   [/^Hapus (.+)$/,function(m){return "Delete "+tt(m[1])}],
+   [/^dari (Rp \S+)$/,function(m){return "of "+m[1]}],
+   [/^(\d+) tagihan$/,function(m){return m[1]+(m[1]==="1"?" bill":" bills")}],
+   [/^Grafik total aset, (\d+) (bulan|tahun|minggu|hari)$/,function(m){var u={bulan:"month",tahun:"year",minggu:"week",hari:"day"}[m[2]];return "Total assets chart, "+m[1]+" "+u+(m[1]==="1"?"":"s")}],
+   [/^(\d+) dari 7 hari terakhir berhemat$/,function(m){return m[1]+" of the last 7 days under budget"}],
+   [/^(\d+) update baru$/,function(m){return m[1]+(m[1]==="1"?" new update":" new updates")}],
+   [/^(\d+) percobaan lagi sebelum dijeda$/,function(m){return m[1]+" tries left before a pause"}],
+   [/^(\d+) transaksi diekspor$/,function(m){return m[1]+(m[1]==="1"?" transaction exported":" transactions exported")}]
   ];
   var DICT_RX=/[A-Za-z]{3}/;
   function lookup(core){
@@ -2833,11 +2850,59 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     var core=m[2].replace(/\s+/g," "), r=lookup(core);
     return r===undefined?src:m[1]+r+m[3];
   }
+  /* ===== Mode cek terjemahan (pengembang): ?i18n=1 atau #i18n ===== */
+  var DBG=false,MISS=Object.create(null),MISSN=0,missT=0;
+  try{
+    var qm=/[?&]i18n=(\d)/.exec(location.search||"");if(qm)localStorage.setItem("i18n-debug-v1",qm[1]);
+    if(/^#i18n(-off)?$/.test(location.hash||"")){localStorage.setItem("i18n-debug-v1",location.hash==="#i18n"?"1":"0");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+    DBG=localStorage.getItem("i18n-debug-v1")==="1";
+  }catch(e){}
+  var IDW=" yang dan untuk di ke dari dengan tidak atau ini itu pada akan sudah belum bisa saat jika kalau lagi bayar tambah hapus ubah simpan batal masuk keluar pilih isi nama catat tagihan hutang tujuan aset saldo tanggal bulan hari minggu tahun jumlah kategori transaksi pengaturan akun kirim coba gagal berhasil dibuat semua lanjut kembali tutup buka salin alamat geser lepas aktif mati ketuk tekan tahan layar utama sumber catatan wajib harus karakter kosong terlalu ada tanpa punya mau sedang masih hanya juga setiap baru kemarin besok sekarang nanti sebelum sesudah antara sampai sisa gaji tabungan rekening dompet kartu ambil pindah kelola lihat tampilkan sembunyikan cari hasil ditemukan data periksa pastikan unduh ganti gabung bahasa tema terang gelap warna profil keamanan kunci salah benar berapa hemat melewati batas harian anda kamu aku saya mohon silakan contoh pengeluaran pemasukan lupa lama ulangi rincian ketuk beranda transaksi saham emas menikah liburan darurat dana belanja makan minum transportasi hiburan kesehatan pendidikan lainnya jenis pakai dompetku asetku bantuan struk kalender ekspor kalkulator tanya ",
+      ENW=" the and for to of in on at by with from or is are was were be this that it you your not no add delete remove edit save cancel close open back next done continue skip select choose enter name amount note expense income transaction bill debt goal asset balance date month day week year category settings account send try again failed success paid saved created all other new today tomorrow yesterday copy address slide release confirm active off turn tap hold drag screen source optional required must character empty large small have want need theme light dark color wrong right feedback language search results found check make sure load limit daily weekly monthly ";
+  function langOf(x){var t=x.toLowerCase().match(/[a-z\u00e0-\u00ff]+/g)||[],i=0,e=0;t.forEach(function(w){if(IDW.indexOf(" "+w+" ")>=0)i++;if(ENW.indexOf(" "+w+" ")>=0)e++});var all=t.filter(function(w){return w.length>=3});var enOnly=all.length>0&&all.every(function(w){return ENW.indexOf(" "+w+" ")>=0});return i>e?"id":(enOnly&&e>i)?"en":""}
+  function dbgCheck(src,out,node,attr){
+    var c=src.replace(/\s+/g," ").trim();if(c.length<4||!/[A-Za-z]{3}/.test(c)||/:\/\/|^#|^[\w.-]+@/.test(c))return;
+    var lg=langOf(c),kind=(lang==="en"&&out===src&&lg==="id")?"ID\u2192EN":(lang==="id"&&lg==="en")?"EN\u2192ID":"";
+    if(!kind)return;var k=kind+"|"+c;if(MISS[k]&&MISS[k].n===node)return;MISS[k]={n:node,a:attr,c:c,l:lang};MISSN++;
+    clearTimeout(missT);missT=setTimeout(dbgReport,600);
+  }
+  /* hanya laporkan teks yang MASIH tampil apa adanya (bukan yang sudah diganti/dirender ulang oleh app) */
+  function dbgLive(m){
+    var n=m.n;if(!n||!n.isConnected||m.l!==lang)return false;
+    var cur=m.a?n.getAttribute&&n.getAttribute(m.a):n.nodeValue;
+    return !!cur&&cur.replace(/\s+/g," ").trim()===m.c;
+  }
+  function dbgList(){return Object.keys(MISS).filter(function(k){return dbgLive(MISS[k])}).sort()}
+  function dbgReport(){
+    var l=dbgList();if(!l.length)return;
+    try{console.warn("[i18n] "+l.length+" teks belum diterjemahkan. Tambahkan ke kamus EN (lihat komentar di kepala file):\n"+l.join("\n"))}catch(e){}
+    var b=document.getElementById("i18nDbg");
+    if(!b){b=document.createElement("button");b.id="i18nDbg";b.type="button";b.setAttribute("data-notr","");document.body.appendChild(b);b.addEventListener("click",dbgOpen)}
+    b.textContent="\u26A0 i18n \u00b7 "+l.length;
+  }
+  function dbgOpen(){
+    var o=document.getElementById("i18nPanel");if(o){o.remove();return}
+    o=document.createElement("div");o.id="i18nPanel";o.setAttribute("data-notr","");
+    var l=dbgList();
+    var rows=l.map(function(x){var i=x.indexOf("|");return '<li><b>'+x.slice(0,i)+'</b> '+x.slice(i+1).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</li>'}).join("");
+    o.innerHTML='<div class="i18n-box"><div class="i18n-h">Teks belum diterjemahkan ('+l.length+')</div><ul>'+rows+'</ul><div class="i18n-b"><button type="button" id="i18nCopy">Salin daftar</button><button type="button" id="i18nClr">Kosongkan</button><button type="button" id="i18nX">Tutup</button></div></div>';
+    document.body.appendChild(o);
+    o.addEventListener("click",function(e){
+      var t=e.target;
+      if(t.id==="i18nX"||t===o)o.remove();
+      else if(t.id==="i18nClr"){MISS=Object.create(null);MISSN=0;o.remove();var b=document.getElementById("i18nDbg");if(b)b.remove()}
+      else if(t.id==="i18nCopy"){
+        var txt=dbgList().map(function(x){var i=x.indexOf("|");return JSON.stringify(x.slice(i+1))+':"",'}).join("\n");
+        try{navigator.clipboard.writeText(txt)}catch(e){}t.textContent="Tersalin"
+      }
+    });
+  }
   function skipNode(n){var p=n.parentNode;if(!p||p.nodeType!==1)return true;var t=p.nodeName;return t==="SCRIPT"||t==="STYLE"||t==="TEXTAREA"||t==="NOSCRIPT"||!!(p.closest&&p.closest("[data-notr]"))}
   function trNode(n){
     if(skipNode(n))return;
     var v=n.nodeValue, src=(n.__en!==undefined&&v===n.__en)?n.__id:v;
     var out=lang==="en"?trText(src):src;
+    if(DBG)dbgCheck(src,out,n,null);
     if(out!==v)n.nodeValue=out;
     if(out!==src){n.__id=src;n.__en=out}else{n.__id=undefined;n.__en=undefined}
   }
@@ -2847,6 +2912,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     var v=el.getAttribute(a);if(v===null)return;
     var st=el.__a&&el.__a[a], src=(st&&v===st.en)?st.id:v;
     var out=lang==="en"?trText(src):src;
+    if(DBG)dbgCheck(src,out,el,a);
     if(out!==v)el.setAttribute(a,out);
     el.__a=el.__a||{};el.__a[a]=(out!==src)?{id:src,en:out}:undefined;
   }
@@ -2877,6 +2943,8 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     lang:function(){return lang},
     loc:function(){return lang==="en"?"en-GB":"id-ID"},
     t:trText,
+    debug:function(on){try{localStorage.setItem("i18n-debug-v1",on?"1":"0")}catch(e){}DBG=!!on;if(DBG){apply(document.body)}return DBG},
+    missing:function(){return dbgList()},
     set:function(l){
       if(l!=="id"&&l!=="en")return;
       if(l===lang)return;
@@ -3577,7 +3645,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     var gMany=list.length>2;if(!gMany)gAll=false;
     var gShown=gAll?list:list.slice(0,2);
     $("gHead").hidden=!list.length;$("gHeadT").textContent=L.tab;
-    var gsa=$("gSeeAll");gsa.hidden=!gMany;gsa.textContent=gAll?"Show less":"See all";gsa.setAttribute("aria-expanded",String(gAll));
+    var gsa=$("gSeeAll");gsa.hidden=!gMany;gsa.textContent=gAll?"Tampilkan lebih sedikit":"Lihat semua";gsa.setAttribute("aria-expanded",String(gAll));
     $("gList").innerHTML=list.length?gShown.map(function(g){
       var done=g.saved>=g.target, p=done?100:Math.min(99,Math.floor(g.saved/g.target*100));
       var subs=g.subs||[], open=!!openG[g.id];
@@ -4371,11 +4439,11 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
   function kbPct(a,b){return b>0?Math.round(a/b*100):0}
   function kbPer(q){
     var n=new Date(),td=ymd(n),ym=td.slice(0,7),k,a,b;
-    if(/\b(hari ini|tadi)\b/.test(q))return {l:"hari ini",t:function(d){return d===td},day:1};
-    if(/\bkemarin\b/.test(q)){var yd=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1));return {l:"kemarin",t:function(d){return d===yd}}}
-    if(/\b(minggu|pekan) ini\b/.test(q)){k=(n.getDay()+6)%7;a=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-k));b=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-k+6));return {l:"minggu ini",t:function(d){return d>=a&&d<=b}}}
-    if(/\bbulan lalu\b/.test(q)){var pm=ymd(new Date(n.getFullYear(),n.getMonth()-1,1)).slice(0,7);return {l:"bulan lalu ("+monthLabel(pm)+")",t:function(d){return d.slice(0,7)===pm},ym:pm,mon:1}}
-    return {l:"bulan ini",t:function(d){return d.slice(0,7)===ym},ym:ym,mon:1};
+    if(/\b(hari ini|tadi)\b/.test(q))return {l:"hari ini",e:"today",t:function(d){return d===td},day:1};
+    if(/\bkemarin\b/.test(q)){var yd=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1));return {l:"kemarin",e:"yesterday",t:function(d){return d===yd}}}
+    if(/\b(minggu|pekan) ini\b/.test(q)){k=(n.getDay()+6)%7;a=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-k));b=ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-k+6));return {l:"minggu ini",e:"this week",t:function(d){return d>=a&&d<=b}}}
+    if(/\bbulan lalu\b/.test(q)){var pm=ymd(new Date(n.getFullYear(),n.getMonth()-1,1)).slice(0,7);return {l:"bulan lalu ("+monthLabel(pm)+")",e:"last month ("+monthLabel(pm)+")",t:function(d){return d.slice(0,7)===pm},ym:pm,mon:1}}
+    return {l:"bulan ini",e:"this month",t:function(d){return d.slice(0,7)===ym},ym:ym,mon:1};
   }
   function kbSp(per){return items.filter(function(t){return t.date&&!nonSpend(t)&&per.t(t.date)})}
   function kbSum(L){return L.reduce(function(s,t){return s+t.amount},0)}
@@ -4386,74 +4454,105 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
     how:["Cara masukin uang","Cara nyimpen uang","Cara catat hutang"],
     bal:["Hari ini habis berapa?","Pengeluaran terbesar bulan ini","Cara nyimpen uang"]
   };
+  /* ---- Dustybot dwibahasa: L(id,en) memilih bahasa saat balasan dibuat ---- */
+  function kbEn(){try{return !!(window.I18N&&I18N.lang()==="en")}catch(e){return false}}
+  function L(a,b){return kbEn()?b:a}
+  function tc(x){try{return kbEn()?I18N.t(x):x}catch(e){return x}}
+  function pl(per){return kbEn()&&per.e?per.e:per.l}
+  function kbSys(){return kbEn()?"You are Dustybot, the assistant in the kasAdust app. Answer briefly in English and ONLY about the user's personal finances and how to use this app. Politely decline every other topic. Use only the data in the context and never invent numbers.":KB.system}
+  /* kata kunci Inggris -> kata kunci Indonesia yang dipahami aturan di bawah */
+  function kbAlias(q){
+    q=q.replace(/\b(saldo|tabungan|hutang|utang|tagihan|piutang|pengeluaran|pemasukan|gaji|aset)(ku|mu|nya)\b/g,"$1");
+    var a=[];function add(r,w){if(r.test(q))a.push(w)}
+    add(/\b(how (do|can|should|would) (i|we)|how to|steps?|tutorial|guide|walk ?through)\b/,"cara");
+    add(/\b(save|saving|savings|saved|put aside)\b/,"tabungan nabung");
+    add(/\b(bills?|electricity|wi ?fi|water bill|subscriptions?|monthly)\b/,"tagihan");
+    add(/\b(debts?|owe|loans?|instal+ments?|borrow(ed)?)\b/,"hutang");
+    add(/\b(receivables?|lent|owed to me)\b/,"piutang");
+    add(/\b(receipts?|photo|scan)\b/,"struk");
+    add(/\b(calendar|due dates?)\b/,"kalender");
+    add(/\b(export|excel|xlsx|spreadsheet)\b/,"ekspor");
+    add(/\b(income|salary|earn(ed|ings)?|paycheck|money in)\b/,"pemasukan");
+    add(/\b(add|put|deposit|top ?up|enter)\b.*\b(money|funds|cash)\b/,"masukin uang");
+    add(/\b(record|log|add|enter)\b.*\b(expenses?|spending|transactions?|purchases?)\b/,"catat pengeluaran");
+    add(/\b(balance|net worth|total assets?|my money|how much (money )?do i have)\b/,"saldo");
+    add(/\bassets?\b/,"aset");
+    add(/\b(goals?|targets?)\b/,"tujuan");
+    add(/\b(biggest|largest|most expensive|top spending|highest)\b/,"terbesar");
+    add(/\b(spend|spent|spending|expenses?|costs?)\b/,"pengeluaran");
+    add(/\btoday\b/,"hari ini");add(/\byesterday\b/,"kemarin");add(/\bthis week\b/,"minggu ini");add(/\blast month\b/,"bulan lalu");add(/\bthis month\b/,"bulan ini");
+    add(/\b(daily )?limit\b|\bbudget\b/,"batas harian");
+    add(/\b(what can you do|abilities|features|good morning|good afternoon|good evening)\b/,"bantuan");
+    return a.length?q+" "+a.join(" "):q;
+  }
   var KBR={
-    intro:function(){return {t:"Hai "+esc(dispName())+"! Aku **Dustybot**. Aku bisa bantu jawab soal keuanganmu di app ini, misalnya:\n• pengeluaran terbesar\n• hutang atau tagihan yang belum dibayar\n• hari ini habis berapa\n• cara memasukkan atau menyimpan uang\n\nTanya saja, atau pilih salah satu di bawah.",n:KBN.biggest.concat(["Cara masukin uang"])}},
-    off:function(){return {t:"Maaf, aku cuma bisa bantu soal keuanganmu dan cara memakai app ini. Coba tanya, misalnya:\n• Pengeluaran terbesar bulan ini\n• Hutang apa yang belum dibayar?\n• Hari ini habis berapa?\n• Cara masukin uang",n:KBN.how}},
+    intro:function(){var nm=esc(tc(dispName()));return {t:L("Hai "+nm+"! Aku **Dustybot**. Aku bisa bantu jawab soal keuanganmu di app ini, misalnya:\n• pengeluaran terbesar\n• hutang atau tagihan yang belum dibayar\n• hari ini habis berapa\n• cara memasukkan atau menyimpan uang\n\nTanya saja, atau pilih salah satu di bawah.","Hi "+nm+"! I'm **Dustybot**. I can help answer questions about your finances in this app, for example:\n• biggest spending\n• unpaid debts or bills\n• how much I spent today\n• how to add or save money\n\nJust ask, or pick one below."),n:KBN.biggest.concat(["Cara masukin uang"])}},
+    off:function(){return {t:L("Maaf, aku cuma bisa bantu soal keuanganmu dan cara memakai app ini. Coba tanya, misalnya:\n• Pengeluaran terbesar bulan ini\n• Hutang apa yang belum dibayar?\n• Hari ini habis berapa?\n• Cara masukin uang","Sorry, I can only help with your finances and how to use this app. Try asking, for example:\n• Biggest spending this month\n• Which debts are unpaid?\n• How much did I spend today?\n• How to add money"),n:KBN.how}},
     biggest:function(q){
-      var per=kbPer(q),L=kbSp(per);if(!L.length)return {t:"Belum ada pengeluaran "+per.l+".",n:KBN.how};
-      var tot=kbSum(L),g=sumBy(L).slice(0,3),top=L.slice().sort(function(a,b){return b.amount-a.amount})[0];
-      return {t:"Pengeluaran terbesar "+per.l+" (total "+mk(tot)+"):\n"+g.map(function(x,i){return (i+1)+". **"+esc(x[0])+"** "+mk(x[1])+" ("+kbPct(x[1],tot)+"%)"}).join("\n")+"\n\nTransaksi tunggal terbesar: **"+esc(top.name||top.category)+"** "+mk(top.amount)+" ("+esc(dateLabel(top.date))+").",n:KBN.biggest};
+      var per=kbPer(q),ls=kbSp(per);if(!ls.length)return {t:L("Belum ada pengeluaran "+per.l+".","No spending recorded "+pl(per)+"."),n:KBN.how};
+      var tot=kbSum(ls),g=sumBy(ls).slice(0,3),top=ls.slice().sort(function(a,b){return b.amount-a.amount})[0];
+      return {t:L("Pengeluaran terbesar "+per.l+" (total "+mk(tot)+"):\n","Biggest spending "+pl(per)+" (total "+mk(tot)+"):\n")+g.map(function(x,i){return (i+1)+". **"+esc(tc(x[0]))+"** "+mk(x[1])+" ("+kbPct(x[1],tot)+"%)"}).join("\n")+L("\n\nTransaksi tunggal terbesar: **","\n\nLargest single transaction: **")+esc(top.name||tc(top.category))+"** "+mk(top.amount)+" ("+esc(dateLabel(top.date))+").",n:KBN.biggest};
     },
     spend:function(q){
-      var per=kbPer(q),L=kbSp(per);
-      if(!L.length)return {t:"Belum ada pengeluaran "+per.l+(per.day&&dailyLimit>0?". Batas harianmu "+mk(dailyLimit)+", masih utuh.":"."),n:KBN.spend};
-      var tot=kbSum(L),top=L.slice().sort(function(a,b){return b.amount-a.amount}).slice(0,3),t="Pengeluaran "+per.l+": **"+mk(tot)+"** dari "+L.length+" transaksi.";
-      if(per.day&&dailyLimit>0)t+="\nBatas harianmu "+mk(dailyLimit)+(tot<=dailyLimit?", masih sisa "+mk(dailyLimit-tot)+".":", sudah lewat "+mk(tot-dailyLimit)+".");
-      t+="\n\nYang terbesar:\n"+top.map(function(x){return "• "+esc(x.name||x.category)+" "+mk(x.amount)}).join("\n");
+      var per=kbPer(q),ls=kbSp(per);
+      if(!ls.length)return {t:L("Belum ada pengeluaran "+per.l+(per.day&&dailyLimit>0?". Batas harianmu "+mk(dailyLimit)+", masih utuh.":"."),"No spending recorded "+pl(per)+(per.day&&dailyLimit>0?". Your daily limit of "+mk(dailyLimit)+" is still intact.":".")),n:KBN.spend};
+      var tot=kbSum(ls),top=ls.slice().sort(function(a,b){return b.amount-a.amount}).slice(0,3),t=L("Pengeluaran "+per.l+": **"+mk(tot)+"** dari "+ls.length+" transaksi.","Spending "+pl(per)+": **"+mk(tot)+"** across "+ls.length+(ls.length===1?" transaction.":" transactions."));
+      if(per.day&&dailyLimit>0)t+=L("\nBatas harianmu "+mk(dailyLimit)+(tot<=dailyLimit?", masih sisa "+mk(dailyLimit-tot)+".":", sudah lewat "+mk(tot-dailyLimit)+"."),"\nYour daily limit is "+mk(dailyLimit)+(tot<=dailyLimit?", "+mk(dailyLimit-tot)+" left.":", "+mk(tot-dailyLimit)+" over."));
+      t+=L("\n\nYang terbesar:\n","\n\nLargest:\n")+top.map(function(x){return "• "+esc(x.name||tc(x.category))+" "+mk(x.amount)}).join("\n");
       return {t:t,n:KBN.spend};
     },
     debts:function(q){
       bLoad();var now=new Date(),ym=kbNow().slice(0,7),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
       function left(g){return g.target-g.saved}
-      function due(g){var d=gDays(g);return g.date?(d<0?", telat "+(-d)+" hari":d===0?", jatuh tempo hari ini":", jatuh tempo "+esc(dateLabel(g.date))+" ("+d+" hari lagi)"):""}
+      function due(g){var d=gDays(g);return g.date?(d<0?L(", telat "+(-d)+" hari",", "+(-d)+(d===-1?" day":" days")+" late"):d===0?L(", jatuh tempo hari ini",", due today"):L(", jatuh tempo "+esc(dateLabel(g.date))+" ("+d+" hari lagi)",", due "+esc(dateLabel(g.date))+" ("+d+(d===1?" day":" days")+" left)")):""}
       function byDate(a,b){return (a.date||"9999")<(b.date||"9999")?-1:1}
       var ds=goals.filter(function(g){return g.debt&&left(g)>0}).sort(byDate),ps=goals.filter(function(g){return g.recv&&left(g)>0}).sort(byDate);
       if(/\bpiutang\b/.test(q)){
-        if(!ps.length)return {t:"Tidak ada piutang yang belum kembali.",n:KBN.debts};
-        return {t:"**Piutang** yang belum kembali (total "+mk(ps.reduce(function(s,g){return s+left(g)},0))+"):\n"+ps.map(function(g){return "• "+esc(g.name)+" sisa "+mk(left(g))+due(g)}).join("\n"),n:KBN.debts};
+        if(!ps.length)return {t:L("Tidak ada piutang yang belum kembali.","No receivables are outstanding."),n:KBN.debts};
+        return {t:L("**Piutang** yang belum kembali (total ","**Receivables** not yet repaid (total ")+mk(ps.reduce(function(s,g){return s+left(g)},0))+"):\n"+ps.map(function(g){return "• "+esc(g.name)+L(" sisa "+mk(left(g)),", "+mk(left(g))+" left")+due(g)}).join("\n"),n:KBN.debts};
       }
       var bl=bills.filter(function(b){return !bPaidIn(b,ym)}).sort(function(a,b){return a.day-b.day}),parts=[];
-      if(ds.length)parts.push("**Hutang** (total sisa "+mk(ds.reduce(function(s,g){return s+left(g)},0))+"):\n"+ds.map(function(g){return "• "+esc(g.name)+" sisa "+mk(left(g))+due(g)}).join("\n"));
-      if(bl.length)parts.push("**Tagihan bulan ini yang belum dibayar:**\n"+bl.map(function(b){var dd=Math.min(b.day,dim)-now.getDate();return "• "+esc(b.name)+" "+mk(b.amt)+", tgl "+b.day+(dd<0?" (sudah lewat)":dd===0?" (hari ini)":" ("+dd+" hari lagi)")}).join("\n"));
-      if(!parts.length)return {t:"Aman! Tidak ada hutang atau tagihan yang belum dibayar saat ini."+(ps.length?"\nTapi ada "+ps.length+" piutang yang belum kembali.":""),n:KBN.debts};
-      if(ps.length)parts.push("Kamu juga punya "+ps.length+" piutang yang belum kembali (tanya \"piutang\" untuk detailnya).");
-      return {t:parts.join("\n\n")+"\n\nBayarnya mudah: ketuk ikon kalender di atas, pilih tanggalnya, lalu geser untuk bayar.",n:KBN.debts};
+      if(ds.length)parts.push(L("**Hutang** (total sisa ","**Debts** (total remaining ")+mk(ds.reduce(function(s,g){return s+left(g)},0))+"):\n"+ds.map(function(g){return "• "+esc(g.name)+L(" sisa "+mk(left(g)),", "+mk(left(g))+" left")+due(g)}).join("\n"));
+      if(bl.length)parts.push(L("**Tagihan bulan ini yang belum dibayar:**\n","**Bills not yet paid this month:**\n")+bl.map(function(b){var dd=Math.min(b.day,dim)-now.getDate();return "• "+esc(b.name)+" "+mk(b.amt)+L(", tgl "+b.day+(dd<0?" (sudah lewat)":dd===0?" (hari ini)":" ("+dd+" hari lagi)"),", day "+b.day+(dd<0?" (overdue)":dd===0?" (today)":" ("+dd+(dd===1?" day":" days")+" left)"))}).join("\n"));
+      if(!parts.length)return {t:L("Aman! Tidak ada hutang atau tagihan yang belum dibayar saat ini.","All clear! There are no unpaid debts or bills right now.")+(ps.length?L("\nTapi ada "+ps.length+" piutang yang belum kembali.","\nBut "+(ps.length===1?"there is 1 receivable":"there are "+ps.length+" receivables")+" not yet repaid."):""),n:KBN.debts};
+      if(ps.length)parts.push(L("Kamu juga punya "+ps.length+" piutang yang belum kembali (tanya \"piutang\" untuk detailnya).","You also have "+ps.length+(ps.length===1?" receivable":" receivables")+" not yet repaid (ask about \"receivables\" for details)."));
+      return {t:parts.join("\n\n")+L("\n\nBayarnya mudah: ketuk ikon kalender di atas, pilih tanggalnya, lalu geser untuk bayar.","\n\nPaying is easy: tap the calendar icon at the top, pick the date, then slide to pay."),n:KBN.debts};
     },
     balance:function(){
       var ym=kbNow().slice(0,7),ab=accBal(ym),dm=monthLeft(ym),oth=assets.filter(function(a){return a.id!=="dompet"}),ot=oth.reduce(function(s,a){return s+a.amount},0);
-      var t="Saldo **Dompetku**: "+mk(dm)+"\n"+accList().map(function(a){return "• "+esc(a.name)+" "+mk(ab[a.id]||0)}).join("\n");
-      if(oth.length)t+="\n\nAset lain: "+mk(ot)+"\n"+oth.map(function(a){return "• "+esc(a.name)+" "+mk(a.amount)}).join("\n");
-      return {t:t+"\n\n**Total aset**: "+mk(dm+ot),n:KBN.bal};
+      var t=L("Saldo **Dompetku**: ","**MyBalance** balance: ")+mk(dm)+"\n"+accList().map(function(a){return "• "+esc(a.name)+" "+mk(ab[a.id]||0)}).join("\n");
+      if(oth.length)t+=L("\n\nAset lain: ","\n\nOther assets: ")+mk(ot)+"\n"+oth.map(function(a){return "• "+esc(a.name)+" "+mk(a.amount)}).join("\n");
+      return {t:t+L("\n\n**Total aset**: ","\n\n**Total assets**: ")+mk(dm+ot),n:KBN.bal};
     },
     income:function(q){
-      var per=kbPer(q),L=items.filter(function(t){return t.date&&isInc(t.category)&&per.t(t.date)}),oth=kbSum(L),sal=per.mon?salTot(per.ym):0;
-      if(!oth&&!sal)return {t:"Belum ada pemasukan "+per.l+". Cara mencatatnya: tanya \"cara masukin uang\".",n:KBN.how};
-      return {t:"Pemasukan "+per.l+": **"+mk(oth+sal)+"**"+(sal?"\n• Gaji dan tambahan: "+mk(sal):"")+(oth?"\n• Pemasukan lain: "+mk(oth):""),n:KBN.spend};
+      var per=kbPer(q),ls=items.filter(function(t){return t.date&&isInc(t.category)&&per.t(t.date)}),oth=kbSum(ls),sal=per.mon?salTot(per.ym):0;
+      if(!oth&&!sal)return {t:L("Belum ada pemasukan "+per.l+". Cara mencatatnya: tanya \"cara masukin uang\".","No income recorded "+pl(per)+". To record it, ask \"how to add money\"."),n:KBN.how};
+      return {t:L("Pemasukan "+per.l+": **","Income "+pl(per)+": **")+mk(oth+sal)+"**"+(sal?L("\n• Gaji dan tambahan: ","\n• Salary and extras: ")+mk(sal):"")+(oth?L("\n• Pemasukan lain: ","\n• Other income: ")+mk(oth):""),n:KBN.spend};
     },
     savings:function(q){
       var per=kbPer(q),sv=kbSum(items.filter(function(t){return t.date&&isSave(t.category)&&per.t(t.date)})),gs=goals.filter(function(g){return !g.debt&&!g.recv&&g.target>0}).slice(0,3);
-      var t="Yang kamu tabung "+per.l+": **"+mk(sv)+"**";
-      if(gs.length)t+="\n\nProgres target:\n"+gs.map(function(g){return "• "+esc(g.name)+" "+mk(g.saved)+" dari "+mk(g.target)+" ("+kbPct(g.saved,g.target)+"%)"}).join("\n");
+      var t=L("Yang kamu tabung "+per.l+": **","You saved "+pl(per)+": **")+mk(sv)+"**";
+      if(gs.length)t+=L("\n\nProgres target:\n","\n\nGoal progress:\n")+gs.map(function(g){return "• "+esc(g.name)+" "+mk(g.saved)+L(" dari "," of ")+mk(g.target)+" ("+kbPct(g.saved,g.target)+"%)"}).join("\n");
       return {t:t,n:["Cara nyimpen uang","Saldoku berapa?","Pengeluaran terbesar bulan ini"]};
     },
-    streak:function(){var v=$("skVal")?+$("skVal").textContent||0:0;return {t:"Streak-mu sekarang **"+v+" hari** berhemat. Streak naik kalau pengeluaran sehari tetap di bawah batas harian"+(dailyLimit>0?" ("+mk(dailyLimit)+")":"")+".",n:KBN.spend}},
-    limit:function(){return {t:dailyLimit>0?"Batas harianmu **"+mk(dailyLimit)+"**. Angkanya otomatis dari gaji bulan itu dibagi 30, atau bisa kamu atur sendiri di Pengaturan.":"Belum ada batas harian. Isi gaji dulu di **Kelola gaji** (kartu Dompetku), nanti batasnya dihitung otomatis.",n:KBN.spend}},
-    hIncome:function(){return {t:"**Cara memasukkan uang**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih jenis **Pemasukan**.\n3. Isi nama (misal \"Gaji\"), nominal, kategori, dan tanggal.\n4. Pilih rekening tujuannya, lalu ketuk **Tambah**.\n\nUntuk gaji tetap tiap bulan, lebih cepat lewat kartu **Dompetku**, ketuk **Kelola gaji**.",n:["Cara nyimpen uang","Cara catat hutang","Saldoku berapa?"]}},
-    hSave:function(){return {t:"**Cara menyimpan uang**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih kategori **Menabung**.\n3. Isi nominal, lalu pilih **Bayar pakai** (uang diambil dari mana).\n4. Pilih **Tambah ke aset** (disimpan di mana). Boleh pilih **Tujuan** juga kalau menabung untuk target.\n5. Ketuk **Tambah**.\n\nMau punya target tabungan? Buka halaman **Aset**, **Kelola tujuan**, lalu **Tambah tujuan**.",n:["Cara masukin uang","Tabunganku berapa?","Cara catat hutang"]}},
-    hExpense:function(){return {t:"**Cara mencatat pengeluaran**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih jenis **Pengeluaran**.\n3. Isi nama, nominal, kategori, dan tanggal.\n4. Ketuk **Tambah**.\n\nAda struknya? Ketuk Dustybot, pilih **Struk**, foto struknya, lalu isi nominalnya.",n:KBN.how}},
-    hDebt:function(){return {t:"**Cara mencatat hutang atau piutang**\n1. Buka halaman **Aset**, lalu **Kelola tujuan**.\n2. Ketuk **Tambah tujuan**, pilih jenis **Hutang** (kamu berutang) atau **Piutang** (orang lain berutang padamu).\n3. Isi nama, total, dan tanggal jatuh tempo.\n\nUntuk membayar, ketuk ikon kalender di atas, pilih tanggal jatuh temponya, lalu geser untuk bayar.",n:["Hutang apa yang belum dibayar?","Cara masukin uang","Cara nyimpen uang"]}},
-    hBill:function(){return {t:"**Cara menambah tagihan bulanan**\n1. Buka halaman **Aset**, lalu **Kelola bulanan**.\n2. Ketuk **Tambah tagihan**, pilih ikon, isi nama, nominal, dan tanggal jatuh tempo tiap bulan.\n3. Untuk membayar, ketuk tagihannya (atau lewat ikon kalender di atas), pilih sumber uangnya, lalu geser untuk bayar.",n:["Hutang apa yang belum dibayar?","Cara catat hutang","Cara masukin uang"]}},
+    streak:function(){var v=$("skVal")?+$("skVal").textContent||0:0;return {t:L("Streak-mu sekarang **"+v+" hari** berhemat. Streak naik kalau pengeluaran sehari tetap di bawah batas harian"+(dailyLimit>0?" ("+mk(dailyLimit)+")":"")+".","Your streak is now **"+v+(v===1?" day":" days")+"** under budget. The streak grows when a day's spending stays under the daily limit"+(dailyLimit>0?" ("+mk(dailyLimit)+")":"")+"."),n:KBN.spend}},
+    limit:function(){return {t:dailyLimit>0?L("Batas harianmu **"+mk(dailyLimit)+"**. Angkanya otomatis dari gaji bulan itu dibagi 30, atau bisa kamu atur sendiri di Pengaturan.","Your daily limit is **"+mk(dailyLimit)+"**. It's calculated automatically as that month's salary divided by 30, or you can set it yourself in Settings."):L("Belum ada batas harian. Isi gaji dulu di **Kelola gaji** (kartu Dompetku), nanti batasnya dihitung otomatis.","No daily limit yet. Enter your salary first in **Manage salary** (MyBalance card) and the limit will be calculated automatically."),n:KBN.spend}},
+    hIncome:function(){return {t:L("**Cara memasukkan uang**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih jenis **Pemasukan**.\n3. Isi nama (misal \"Gaji\"), nominal, kategori, dan tanggal.\n4. Pilih rekening tujuannya, lalu ketuk **Tambah**.\n\nUntuk gaji tetap tiap bulan, lebih cepat lewat kartu **Dompetku**, ketuk **Kelola gaji**.","**How to add money**\n1. Tap the **+** button in the middle of the bottom menu.\n2. Choose the **Income** type.\n3. Enter the name (e.g. \"Salary\"), amount, category, and date.\n4. Choose the destination account, then tap **Add**.\n\nFor a fixed monthly salary, it's faster through the **MyBalance** card: tap **Manage salary**."),n:["Cara nyimpen uang","Cara catat hutang","Saldoku berapa?"]}},
+    hSave:function(){return {t:L("**Cara menyimpan uang**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih kategori **Menabung**.\n3. Isi nominal, lalu pilih **Bayar pakai** (uang diambil dari mana).\n4. Pilih **Tambah ke aset** (disimpan di mana). Boleh pilih **Tujuan** juga kalau menabung untuk target.\n5. Ketuk **Tambah**.\n\nMau punya target tabungan? Buka halaman **Aset**, **Kelola tujuan**, lalu **Tambah tujuan**.","**How to save money**\n1. Tap the **+** button in the middle of the bottom menu.\n2. Choose the **Savings** category.\n3. Enter the amount, then choose **Pay with** (where the money comes from).\n4. Choose **Add to assets** (where it's kept). You can also pick a **Goal** if you're saving toward a target.\n5. Tap **Add**.\n\nWant a savings goal? Open the **Assets** page, **Manage goals**, then **Add goal**."),n:["Cara masukin uang","Tabunganku berapa?","Cara catat hutang"]}},
+    hExpense:function(){return {t:L("**Cara mencatat pengeluaran**\n1. Ketuk tombol **+** di tengah menu bawah.\n2. Pilih jenis **Pengeluaran**.\n3. Isi nama, nominal, kategori, dan tanggal.\n4. Ketuk **Tambah**.\n\nAda struknya? Ketuk Dustybot, pilih **Struk**, foto struknya, lalu isi nominalnya.","**How to record spending**\n1. Tap the **+** button in the middle of the bottom menu.\n2. Choose the **Spending** type.\n3. Enter the name, amount, category, and date.\n4. Tap **Add**.\n\nGot a receipt? Tap Dustybot, choose **Receipt**, take a photo of it, then enter the amount."),n:KBN.how}},
+    hDebt:function(){return {t:L("**Cara mencatat hutang atau piutang**\n1. Buka halaman **Aset**, lalu **Kelola tujuan**.\n2. Ketuk **Tambah tujuan**, pilih jenis **Hutang** (kamu berutang) atau **Piutang** (orang lain berutang padamu).\n3. Isi nama, total, dan tanggal jatuh tempo.\n\nUntuk membayar, ketuk ikon kalender di atas, pilih tanggal jatuh temponya, lalu geser untuk bayar.","**How to record debts or receivables**\n1. Open the **Assets** page, then **Manage goals**.\n2. Tap **Add goal**, then choose the **Debt** type (you owe) or **Receivable** (someone owes you).\n3. Enter the name, total, and due date.\n\nTo pay, tap the calendar icon at the top, pick the due date, then slide to pay."),n:["Hutang apa yang belum dibayar?","Cara masukin uang","Cara nyimpen uang"]}},
+    hBill:function(){return {t:L("**Cara menambah tagihan bulanan**\n1. Buka halaman **Aset**, lalu **Kelola bulanan**.\n2. Ketuk **Tambah tagihan**, pilih ikon, isi nama, nominal, dan tanggal jatuh tempo tiap bulan.\n3. Untuk membayar, ketuk tagihannya (atau lewat ikon kalender di atas), pilih sumber uangnya, lalu geser untuk bayar.","**How to add a monthly bill**\n1. Open the **Assets** page, then **Monthly bills**.\n2. Tap **Add bill**, choose an icon, then enter the name, amount, and the due day each month.\n3. To pay, tap the bill (or use the calendar icon at the top), choose the money source, then slide to pay."),n:["Hutang apa yang belum dibayar?","Cara catat hutang","Cara masukin uang"]}},
     hMisc:function(k){
-      var m={struk:"**Cara pakai struk**\nKetuk Dustybot, pilih **Struk**, lalu foto atau pilih gambar struknya. Fotonya tampil di form transaksi, isi nominalnya manual. Foto tidak disimpan.",
-        cal:"**Kalender jatuh tempo**\nKetuk ikon kalender di bagian atas. Isinya tagihan, hutang, piutang, dan target yang punya tanggal jatuh tempo. Ketuk tanggalnya untuk melihat atau langsung membayar.",
-        export:"**Cara ekspor ke Excel**\nKetuk Dustybot, lalu pilih **Ekspor**. Semua transaksimu jadi satu file .xlsx.",
-        asset:"**Cara menambah aset**\nBuka halaman **Aset**, **Kelola aset**, lalu **Tambah aset**. Isi nama dan nominalnya.",
-        goal:"**Cara membuat target**\nBuka halaman **Aset**, **Kelola tujuan**, lalu **Tambah tujuan**. Isi nama, target nominal, dan tanggalnya kalau ada."};
+      var m={struk:L("**Cara pakai struk**\nKetuk Dustybot, pilih **Struk**, lalu foto atau pilih gambar struknya. Fotonya tampil di form transaksi, isi nominalnya manual. Foto tidak disimpan.","**How to use receipts**\nTap Dustybot, choose **Receipt**, then take or pick a photo of the receipt. The photo appears in the transaction form; enter the amount manually. The photo isn't saved."),
+        cal:L("**Kalender jatuh tempo**\nKetuk ikon kalender di bagian atas. Isinya tagihan, hutang, piutang, dan target yang punya tanggal jatuh tempo. Ketuk tanggalnya untuk melihat atau langsung membayar.","**Due-date calendar**\nTap the calendar icon at the top. It lists bills, debts, receivables, and goals that have a due date. Tap a date to view them or pay right away."),
+        export:L("**Cara ekspor ke Excel**\nKetuk Dustybot, lalu pilih **Ekspor**. Semua transaksimu jadi satu file .xlsx.","**How to export to Excel**\nTap Dustybot, then choose **Export**. All your transactions become a single .xlsx file."),
+        asset:L("**Cara menambah aset**\nBuka halaman **Aset**, **Kelola aset**, lalu **Tambah aset**. Isi nama dan nominalnya.","**How to add an asset**\nOpen the **Assets** page, **Manage assets**, then **Add asset**. Enter the name and amount."),
+        goal:L("**Cara membuat target**\nBuka halaman **Aset**, **Kelola tujuan**, lalu **Tambah tujuan**. Isi nama, target nominal, dan tanggalnya kalau ada.","**How to create a goal**\nOpen the **Assets** page, **Manage goals**, then **Add goal**. Enter the name, target amount, and a date if you have one.")};
       return {t:m[k],n:KBN.how};
     }
   };
   function kbRule(q0){
-    var q=kbNorm(q0);function h(r){return r.test(q)}
+    var q=kbAlias(kbNorm(q0));function h(r){return r.test(q)}
     var how=h(/\b(cara|caranya|gimana|gmn|bagaimana|langkah|tutorial|panduan)\b/);
     if((h(/^(hai|halo|hi|hello|hey|pagi|siang|sore|malam|p|assalamualaikum)\b/)&&q.split(" ").length<5)||h(/\b(bisa apa|bantuan|help|menu|fitur)\b/))return KBR.intro();
     if(how){
@@ -4488,7 +4587,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
   }
   function kbAnswer(q){
     var r=kbRule(q);if(r)return Promise.resolve(r);
-    if(KB.ai)return Promise.resolve().then(function(){return KB.ai(q,kbCtx(),KB.system)}).then(function(a){return a?{t:esc(String(a)).slice(0,1200),n:KBN.how}:KBR.off()},function(){return KBR.off()});
+    if(KB.ai)return Promise.resolve().then(function(){return KB.ai(q,kbCtx(),kbSys())}).then(function(a){return a?{t:esc(String(a)).slice(0,1200),n:KBN.how}:KBR.off()},function(){return KBR.off()});
     return Promise.resolve(KBR.off());
   }
   window.kasBot={setAI:function(fn){KB.ai=typeof fn==="function"?fn:null},context:kbCtx,system:KB.system};
@@ -4516,6 +4615,7 @@ html:root[data-skin][data-theme] #app .grid3>.stat.wal .l .wexp{margin-left:auto
   function kbChips(list){$("kbQ").innerHTML=(list||[]).map(function(c){return '<button type="button" data-q="'+esc(c)+'">'+esc(c)+'</button>'}).join("");var mm=$("kbM");if(mm)mm.scrollTop=mm.scrollHeight}
   function kbAdd(r,t){KB.msgs.push({r:r,t:t,ts:Date.now()});if(KB.msgs.length>80)KB.msgs.shift();kbRender()}
   function kbGreet(){var r=KBR.intro();KB.msgs=[];kbAdd("b",r.t);kbChips(r.n)}
+  window.addEventListener("langchange",function(){if($("kbM")&&KB.msgs.length===1&&KB.msgs[0].r==="b")kbGreet()});
   function kbTyping(on){var m=$("kbM"),t=$("kbTy");if(on&&!t){t=document.createElement("div");t.id="kbTy";t.className="kbb bot kbty";t.innerHTML="<i></i><i></i><i></i>";m.appendChild(t);m.scrollTop=m.scrollHeight}else if(!on&&t)t.remove()}
   function kbSend(text){
     text=String(text||"").trim();if(!text||KB.busy)return;
@@ -6041,6 +6141,30 @@ function accMove(){
     if(nm&&$("fName"))$("fName").value=nm.slice(0,80);
     if(!(amt>0))setTimeout(function(){var a=$("fAmt");if(a){a.focus();try{a.select()}catch(e){}}},150);
   }
+  /* teks pendek di tombol/label yang kepanjangan (misal versi Inggris) mengecil otomatis supaya tidak terpotong */
+  (function(){
+    var SEL=".stat .l,.gam,.gam small,.addbtn,.nb span,.sxr .sr-t,.pm-item",tm=0;
+    function fit(el){
+      var key=el.textContent+"|"+(el.parentElement?el.parentElement.clientWidth:0)+"|"+document.documentElement.lang;
+      if(el.__fk===key)return;
+      el.style.fontSize="";el.style.whiteSpace="";
+      if(!el.offsetParent&&getComputedStyle(el).position!=="fixed"){return}
+      el.__fk=key;
+      var isL=el.matches(".stat .l");if(isL)el.style.whiteSpace="nowrap";
+      if(el.scrollWidth<=el.clientWidth+1)return;
+      var fs=parseFloat(getComputedStyle(el).fontSize),min=Math.max(8.5,fs*.72),n=0;
+      while(el.scrollWidth>el.clientWidth+1&&fs>min&&n<24){fs-=.5;el.style.fontSize=fs+"px";n++}
+      if(isL&&el.scrollWidth>el.clientWidth+1){el.style.whiteSpace="";el.style.fontSize=""}
+    }
+    function run(){tm=0;var a=document.querySelectorAll(SEL);for(var i=0;i<a.length;i++){try{fit(a[i])}catch(e){}}}
+    function sch(){if(!tm)tm=setTimeout(run,120)}
+    window.addEventListener("resize",function(){document.querySelectorAll(SEL).forEach(function(e){e.__fk=""});sch()});
+    window.addEventListener("langchange",function(){document.querySelectorAll(SEL).forEach(function(e){e.__fk=""});sch()});
+    window.addEventListener("load",sch);
+    var ap=document.getElementById("app");
+    if(ap){new MutationObserver(sch).observe(ap,{childList:true,characterData:true,subtree:true});new MutationObserver(sch).observe(document.body,{attributes:true,subtree:true,attributeFilter:["hidden","data-tab"]})}
+    sch();
+  })();
   /* navbar bawah: mengecil sedikit & naik saat scroll turun, normal lagi saat scroll naik */
   (function(){
     var nv=document.querySelector(".nav");if(!nv)return;
@@ -6070,7 +6194,7 @@ function accMove(){
     var URLP="https://www.kasadust.my.id/app.html#cepat",HL="#ef4444";
     function T(x){try{return window.I18N&&I18N.t&&I18N.lang()==="en"?I18N.t(x):x}catch(e){return x}}
     function esc2(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-    function tx(x,y,t,sz,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||8)+'"'+(b?' font-weight="700"':'')+' fill="currentColor">'+esc2(t)+'</text>'}
+    function tx(x,y,t,sz,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||8)+'"'+(b?' font-weight="700"':'')+' fill="currentColor">'+esc2(T(t))+'</text>'}
     function rc(x,y,w,h,hl,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?4:r)+'" fill="'+(hl?HL:"currentColor")+'" fill-opacity="'+(hl?".16":".08")+'"'+(hl?' stroke="'+HL+'" stroke-width="1.5"':'')+'/>'}
     function row(x,y,w,t,hl){return rc(x,y,w,15,hl)+tx(x+6,y+10.5,t,7.5,hl)}
     function svg(inner){return '<svg class="qs-svg" viewBox="0 0 160 110" aria-hidden="true"><rect x="1" y="1" width="158" height="108" rx="12" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>'+inner+'</svg>'}
@@ -6079,7 +6203,7 @@ function accMove(){
       chrome:function(){return rc(10,8,118,14,0,7)+tx(18,18,"kasadust.my.id",7.5)+tx(140,19,"\u22EE",12,1)+rc(66,26,88,78,0,6)+row(70,30,80,"Tab baru")+row(70,48,80,"Instal aplikasi",1)+row(70,66,80,"Bagikan")},
       home:function(){return icons(0)},
       drag:function(){return icons(1)},
-      hold:function(){return rc(14,62,26,26,1,7)+tx(10,98,"kasAdust",6.5,1)+rc(46,18,104,46,0,8)+row(52,22,92,"Catat pengeluaran",1)+row(52,42,92,"Info app")},
+      hold:function(){return rc(14,62,26,26,1,7)+tx(10,98,"kasAdust",6.5,1)+rc(46,18,104,46,0,8)+row(52,22,92,"Catat pengeluaran",1)+row(52,42,92,"Info aplikasi")},
       notif:function(){return rc(10,16,140,64,0,10)+tx(20,34,"Catat cepat",9,1)+tx(20,46,"Ketuk untuk mencatat pengeluaran",6.5)+rc(20,54,40,15,1,8)+tx(29,64.5,"Catat",7.5,1)},
       share:function(){return row(14,12,132,"Salin")+row(14,32,132,"Tambah ke Layar Utama",1)+row(14,52,132,"Cetak")+row(14,72,132,"Buka di Safari")},
       shortcut:function(){return tx(14,18,"Pintasan baru",9,1)+rc(10,26,140,36,0,8)+tx(18,40,"Buka URL",8,1)+rc(18,46,124,12,1,5)+tx(24,55,"https://...",7)+tx(14,84,"+ Tambah tindakan",7.5)},
@@ -7548,6 +7672,19 @@ html:not([data-navpos="side"]) .nav.nav-min{transform:translateY(-4px) scale(.9)
 @media (prefers-reduced-motion:reduce){.bswp.bswp,.bswp .bdn,.bswp .brl{transition:none}}
 /* performa: di skin bawaan ("clean") latar kartu sudah solid, jadi blur kacanya tidak terlihat tapi berat di GPU saat scroll. isolation menjaga urutan lapisan sama persis. */
 html[data-skin="clean"] :is(.card,.stat,#aList .cat,#gList .cat){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+#i18nDbg{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:2147483000;border:0;border-radius:999px;padding:7px 12px;background:#f5b301;color:#111;font:700 12px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#i18nPanel{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#i18nPanel .i18n-box{width:min(560px,100%);max-height:80vh;overflow:auto;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:16px;font:13px/1.45 system-ui,sans-serif}
+#i18nPanel .i18n-h{font-weight:700;font-size:15px;margin-bottom:8px}
+#i18nPanel ul{margin:0 0 12px;padding-left:18px}#i18nPanel li{margin:3px 0;word-break:break-word}#i18nPanel li b{font-size:11px;color:#a16200;margin-right:4px}
+#i18nPanel .i18n-b{display:flex;gap:8px;flex-wrap:wrap}#i18nPanel .i18n-b button{border:0;border-radius:10px;padding:8px 12px;background:#eee;font-weight:600;cursor:pointer}
+.fbar .fchip,.fchip{white-space:nowrap;flex:none}
+/* teks Inggris lebih panjang: tombol dompet tidak menyusut/terpotong, "Set your salary first" boleh turun baris */
+html[lang="en"] #app .wal .wbt{flex-wrap:wrap!important;max-width:100%;justify-content:flex-end}
+html[lang="en"] #app .grid3 > .stat.wal:not(.big) .wbar .wbt .small{flex:1 1 0px!important;min-width:max-content!important;white-space:nowrap}
+html[lang="en"] #app .grid3 > .stat:not(.wal) .small{max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+html[lang="en"] .stat .v.need{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+.stat .gam,.stat .gam small{max-width:100%}
 .sxc[hidden]{display:none}
 .qx-it{margin-top:10px;border:1px solid var(--glass-b,var(--line));border-radius:16px;background:var(--glass-2);overflow:hidden}
 .qx-it summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:12px 14px;-webkit-tap-highlight-color:transparent}
