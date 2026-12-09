@@ -1967,19 +1967,27 @@ html:root #txSheet #trBox .trgrid .ddf .ph{font-weight:600;color:var(--muted)}
 #app .cch{display:inline-flex;align-items:center;gap:6px}
 #app .cch .ic,#app .tag .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #app .tag{display:inline-flex;align-items:center;gap:5px}
-#txSheet .fam .xclear,#txSheet .fam.xc-host .xclear{position:static!important;inset:auto!important;transform:none!important;margin:0 0 0 6px!important;align-self:center;flex:none;width:28px;height:28px}
+#txSheet .fam .xclear,#txSheet .fam.xc-host .xclear{position:static!important;inset:auto!important;transform:none!important;margin:0 0 0 6px!important;align-self:center;flex:none;width:22px!important;height:22px!important;min-width:0!important;min-height:0!important}
+#txSheet .fam .xclear svg{width:10px!important;height:10px!important}
 #txSheet .fam input,#txSheet .fam input:focus,#txSheet .fam input:focus-visible{outline:none!important}
 html:root #txSheet .fam input,html:root #txSheet .fam input:focus{font-size:2.25rem!important;font-weight:800!important;line-height:1.1}
 #txSheet{padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px))!important}
 #txSheet .tx-grip{margin:0 auto 2px}
 #txSheet .fph{padding:0 0 4px;font-size:.98rem}
-#txSheet .fx{width:34px;height:34px}
-#txSheet .fx svg{width:15px;height:15px}
+#txSheet .fx{width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;aspect-ratio:1;border-radius:50%}
+#txSheet .fx svg{width:13px;height:13px}
 #txSheet .fields{gap:8px}
 #txSheet .fhero{padding:0 0 2px}
 #txSheet .fhero small{margin-bottom:0;font-size:.8rem}
 #txSheet .paypill,#txSheet .gpill{padding:11px 16px}
 #txSheet .fsw{margin:10px 0 0}
+html:root #txSheet .tx-grip i{width:46px;height:5px;opacity:.9;background:var(--muted)}
+html:root #txSheet .tx-grip{margin:0!important;padding:4px 0 6px!important}
+html:root .bswp:not(.done){box-shadow:inset 0 1px 2px rgba(0,0,0,.14)!important}
+html:root[data-theme="dark"] .bswp:not(.done){box-shadow:inset 0 1px 3px rgba(0,0,0,.4)!important}
+html:root .bswp .bk{box-shadow:0 2px 8px rgba(0,0,0,.32),inset 0 0 0 1.5px rgba(255,255,255,.2)!important}
+#txSheet .fsw.done{margin-left:auto!important;margin-right:auto!important}
+#txSheet .fsw .brl{padding:0 16px!important}
 </style>
 </head>
 <body>
